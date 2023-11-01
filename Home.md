@@ -44,7 +44,7 @@ Ans: Using OpenAI's language models like GPT-3 and other LLMs (Large Language Mo
 
 By keeping these caveats in mind and practicing cost-effective API usage, you can effectively leverage OpenAI's LLMs while managing your expenses.
 
-#Q2. How to use LLMs from OpenAI without exposing company data to OpenAI?
+# Q2. How to use LLMs from OpenAI without exposing company data to OpenAI?
 Ans: Using Large Language Models (LLMs) from OpenAI while protecting sensitive company data is crucial. OpenAI's APIs allow you to interact with LLMs without exposing confidential information. Here's how to do it:
 
 1. **Data Preprocessing**:
