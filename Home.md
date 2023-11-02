@@ -1,6 +1,6 @@
 Welcome to the LLM-Projects-Archive wiki!
 
-# Q1. Import caveats to save cost while processing text through OpenAI’s APIS to use LLMs?
+# Q1. Important caveats to save cost while processing text through OpenAI’s APIS to use LLMs?
 Ans: Using OpenAI's language models like GPT-3 and other LLMs (Large Language Models) via their APIs for text processing can be powerful, but it's essential to consider cost-saving strategies. Here are some important caveats to help you save costs while effectively using LLMs:
 
 1. **Optimize the Prompt**:
