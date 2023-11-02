@@ -172,3 +172,56 @@ print(output_text)
 ```
 
 Remember that it's crucial to implement data privacy and security practices when working with sensitive data, both before and after sending it to external APIs.
+
+# Q6. Explain Transformer architecture in steps.
+Ans: The Transformer architecture is a deep learning model that has revolutionized natural language processing (NLP) tasks. It was introduced in the paper "Attention Is All You Need" by Vaswani et al. in 2017. The architecture is known for its parallelization and ability to capture long-range dependencies in sequences. Here are the steps to explain the Transformer architecture:
+
+1. **Input Representation**:
+   - Start with a sequence of input tokens, which could be words, subwords (e.g., from subword tokenization), or other symbols.
+   - Embed each token into a continuous vector space, creating embeddings for the input. This can be done using learned embeddings or pre-trained word embeddings like Word2Vec or GloVe.
+
+2. **Positional Encoding**:
+   - Since the Transformer doesn't have built-in knowledge of token positions, you need to add positional information to the embeddings. This is typically done by adding sinusoidal functions to the embeddings, allowing the model to learn the positions of tokens.
+
+3. **Multi-Head Self-Attention**:
+   - The core component of the Transformer is the multi-head self-attention mechanism.
+   - Compute self-attention scores for each word in the input sequence to understand how each word relates to other words.
+   - Self-attention allows the model to weigh the importance of different words when processing a particular word.
+   - Multiple heads enable the model to learn different types of relationships.
+
+4. **Position-wise Feed-Forward Networks**:
+   - After self-attention, pass the output through a position-wise feed-forward neural network.
+   - This step allows the model to learn complex interactions and non-linear transformations.
+
+5. **Layer Normalization**:
+   - Apply layer normalization after both the self-attention and feed-forward network to stabilize training.
+
+6. **Residual Connections**:
+   - Use residual connections around each sub-layer (self-attention and feed-forward) to facilitate training of deep networks.
+
+7. **Stack Layers**:
+   - Repeat the self-attention and feed-forward layers multiple times, creating a deep stack of Transformer layers.
+   - The depth of the stack is a key factor in capturing complex dependencies.
+
+8. **Encoder and Decoder**:
+   - The Transformer architecture can be used for different tasks.
+   - In the original paper, there is an encoder-decoder setup for machine translation, where one stack of Transformers serves as the encoder and another as the decoder.
+
+9. **Masked Self-Attention in Decoders**:
+   - In the decoder stack, use masked self-attention to ensure that during generation, a token can't attend to future tokens in the sequence.
+
+10. **Final Linear Layer**:
+    - In the decoder, the output from the final self-attention layer is passed through a linear layer with a softmax activation to produce the output probabilities for each token in the target sequence.
+
+11. **Training**:
+    - Train the model using a suitable loss function for the task (e.g., cross-entropy for sequence-to-sequence tasks).
+    - The model uses backpropagation and optimization algorithms like Adam to update the parameters.
+
+12. **Inference**:
+    - For inference, use the trained model to generate predictions for new sequences.
+    - In autoregressive tasks, like language modeling or text generation, predictions are made one token at a time while using the previously generated tokens as context.
+
+13. **Post-processing**:
+    - Convert the model's output into human-readable text or perform any task-specific post-processing.
+
+The Transformer architecture has become the foundation for numerous state-of-the-art models in NLP, including BERT, GPT, and many others, and it has been extended to various applications beyond NLP, demonstrating its versatility and effectiveness in sequence modeling and understanding.
