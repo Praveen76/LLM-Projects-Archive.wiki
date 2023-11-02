@@ -176,6 +176,9 @@ Remember that it's crucial to implement data privacy and security practices when
 # Q6. Explain Transformer architecture in steps.
 Ans: The Transformer architecture is a deep learning model that has revolutionized natural language processing (NLP) tasks. It was introduced in the paper "Attention Is All You Need" by Vaswani et al. in 2017. The architecture is known for its parallelization and ability to capture long-range dependencies in sequences. Here are the steps to explain the Transformer architecture:
 
+![TransformerArchitecture](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/IMG_0063.webp)
+
+
 1. **Input Representation**:
    - Start with a sequence of input tokens, which could be words, subwords (e.g., from subword tokenization), or other symbols.
    - Embed each token into a continuous vector space, creating embeddings for the input. This can be done using learned embeddings or pre-trained word embeddings like Word2Vec or GloVe.
