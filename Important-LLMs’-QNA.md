@@ -254,7 +254,7 @@ In summary, Position-wise Feed-Forward Networks in the Transformer model learn t
 
 BERT (Bidirectional Encoder Representations from Transformers) is a powerful pre-trained model for natural language processing tasks. It introduced a new approach to language modeling by training on large text corpora and has achieved state-of-the-art results on various NLP tasks. Here are the steps to explain the BERT model architecture:
 
-![BERTArchDiag](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/IMG_0064.png))
+![BERTArchDiag](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/IMG_0064.png)
 
 1. **Input Representation**:
    - Start with a sequence of input tokens, which can be words, subwords, or entire sentences. BERT uses WordPiece tokenization, which breaks text into smaller subword units.
