@@ -225,3 +225,22 @@ Ans: The Transformer architecture is a deep learning model that has revolutioniz
     - Convert the model's output into human-readable text or perform any task-specific post-processing.
 
 The Transformer architecture has become the foundation for numerous state-of-the-art models in NLP, including BERT, GPT, and many others, and it has been extended to various applications beyond NLP, demonstrating its versatility and effectiveness in sequence modeling and understanding.
+
+# Q7. What do you mean by Position-wise Feed-Forward Networks learning complex interactions and non-linear transformations?
+Ans: Position-wise Feed-Forward Networks, also known as feed-forward neural networks within the Transformer architecture, play a crucial role in capturing complex interactions and applying non-linear transformations to the data. Let me explain this in more detail:
+
+1. **Complex Interactions**:
+   - In the context of the Transformer model, "complex interactions" refer to the intricate relationships and dependencies between different elements in the input sequence, such as words or tokens.
+   - These interactions can be both local and global. Local interactions involve neighboring tokens in the sequence, while global interactions involve long-range dependencies between distant tokens.
+   - Understanding and modeling these complex interactions is essential for tasks like natural language understanding, translation, and sequence generation.
+
+2. **Non-Linear Transformations**:
+   - "Non-linear transformations" refer to the ability of neural networks to capture and apply non-linear functions to the input data. Non-linearity means that the output is not a simple linear combination of the inputs.
+   - Non-linear functions allow neural networks to model complex, non-trivial relationships in the data, which is crucial for learning representations of data that are useful for various tasks.
+
+Position-wise Feed-Forward Networks within the Transformer architecture achieve both of these objectives:
+
+- They are applied independently to each position in the input sequence, which allows them to capture local interactions. Each position is treated separately, and the feed-forward network can apply different transformations to different positions in the sequence.
+- The feed-forward network typically consists of two linear layers separated by a non-linear activation function (commonly ReLU). This configuration introduces non-linearity, enabling the network to capture complex relationships in the data.
+
+In summary, Position-wise Feed-Forward Networks in the Transformer model learn to model complex interactions and apply non-linear transformations to the input sequence, contributing to the model's ability to understand and represent intricate relationships in the data, whether it's natural language or other sequential data. This is a key feature that enables the Transformer to excel in a wide range of sequence-based tasks.
