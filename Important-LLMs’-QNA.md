@@ -247,3 +247,56 @@ Position-wise Feed-Forward Networks within the Transformer architecture achieve 
 - The feed-forward network typically consists of two linear layers separated by a non-linear activation function (commonly ReLU). This configuration introduces non-linearity, enabling the network to capture complex relationships in the data.
 
 In summary, Position-wise Feed-Forward Networks in the Transformer model learn to model complex interactions and apply non-linear transformations to the input sequence, contributing to the model's ability to understand and represent intricate relationships in the data, whether it's natural language or other sequential data. This is a key feature that enables the Transformer to excel in a wide range of sequence-based tasks.
+
+
+# Q8: Explain BERT model architecture in steps.
+
+
+BERT (Bidirectional Encoder Representations from Transformers) is a powerful pre-trained model for natural language processing tasks. It introduced a new approach to language modeling by training on large text corpora and has achieved state-of-the-art results on various NLP tasks. Here are the steps to explain the BERT model architecture:
+
+![BERTArchDiag](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/IMG_0064.png))
+
+1. **Input Representation**:
+   - Start with a sequence of input tokens, which can be words, subwords, or entire sentences. BERT uses WordPiece tokenization, which breaks text into smaller subword units.
+   - Each token is embedded into a continuous vector space using learned embeddings.
+
+2. **Positional Embeddings**:
+   - Add positional embeddings to the token embeddings. This allows BERT to consider the order of words in the input sequence.
+   - Positional embeddings are sine and cosine functions of different frequencies to capture relative positions.
+
+3. **Transformer Encoder Stacks**:
+   - BERT is based on the Transformer architecture and consists of multiple Transformer encoder stacks. Each stack contains multiple layers.
+   - Transformers are made up of two main components: self-attention mechanisms and feed-forward neural networks.
+
+4. **Multi-Head Self-Attention**:
+   - In each Transformer layer, perform multi-head self-attention over the input sequence. This allows BERT to weigh the importance of different tokens with respect to each other, capturing dependencies between all pairs of words in both directions.
+
+5. **Position-wise Feed-Forward Networks**:
+   - After self-attention, pass the output through a position-wise feed-forward neural network. This network learns non-linear transformations of the input data and allows BERT to capture complex relationships.
+
+6. **Layer Normalization and Residual Connections**:
+   - Apply layer normalization and residual connections after both self-attention and the feed-forward network. These help stabilize training and enable the network to be deeper.
+
+7. **Repeat for Multiple Layers**:
+   - BERT typically uses a stack of 12 or 24 Transformer layers, depending on the model variant. The depth of the stack is a key factor in capturing complex language patterns.
+
+8. **Masked Language Modeling (MLM)**:
+   - During pre-training, BERT uses a MLM objective. Randomly mask a percentage of the input tokens and predict them based on the context provided by the surrounding tokens. This bidirectional training is a significant departure from previous models.
+
+9. **Next Sentence Prediction (NSP)**:
+   - BERT also uses an NSP objective during pre-training. Given pairs of sentences, predict whether the second sentence follows the first. This task helps BERT learn relationships between sentences.
+
+10. **Pre-training**:
+    - Train the BERT model on a large corpus of text, using the MLM and NSP objectives. The model learns to generate contextually rich embeddings for words and to understand sentence-level relationships.
+
+11. **Fine-Tuning**:
+    - After pre-training, BERT can be fine-tuned for specific downstream NLP tasks, such as text classification, named entity recognition, or question answering.
+    - Fine-tuning typically involves adding task-specific layers and training the model on task-specific datasets.
+
+12. **Inference**:
+    - Use the fine-tuned BERT model to make predictions on new text data for the specific NLP task.
+
+13. **Post-processing**:
+    - Post-process the model's outputs to make them suitable for the task at hand. This might include label mapping, confidence scoring, or other task-specific steps.
+
+BERT has been a game-changer in the field of natural language processing due to its ability to understand context and meaning from a wide range of text data. Its architecture and pre-training techniques have become a foundation for various state-of-the-art NLP models.
