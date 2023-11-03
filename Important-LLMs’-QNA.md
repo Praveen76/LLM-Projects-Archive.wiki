@@ -334,3 +334,7 @@ Ans: BERT (Bidirectional Encoder Representations from Transformers) and the Tran
    - The Transformer architecture is a foundational building block for many NLP models, but it is not pre-trained out of the box. It requires specific configurations and training objectives to adapt to different tasks.
 
 In summary, BERT is a specific pre-trained language model based on the Transformer architecture, designed for learning contextual word embeddings and achieving strong performance on a wide range of NLP tasks. The Transformer architecture, in contrast, is a more general framework for sequence modeling and understanding, which can be adapted for specific tasks but does not inherently provide pre-trained contextual embeddings.
+
+# Q10. Explain LORA and QLORA for LLMs finetuning.
+Ans: Please refer below link found on web.
+https://www.analyticsvidhya.com/blog/2023/08/lora-and-qlora/#:~:text=QLORA%3A%20An%20efficient%20fine%2Dtuning,parameters%20and%20GPU%20memory%20requirement.
