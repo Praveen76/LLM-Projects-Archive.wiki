@@ -324,3 +324,28 @@ Ans: Conditional Text Generation Large Language Models (LLMs) are valuable for a
 10. **XLNet:** XLNet is known for its strong performance in various NLP tasks, including text classification, question answering, and more, where conditional text generation is applicable.
 
 It's essential to note that many of these models, including GPT-3, are available through APIs or specific licensing agreements. The choice of the best model for your specific conditional text generation task depends on the nature of the task, the availability of the model, and the desired level of customization and control over the generated text. Additionally, as the field of NLP advances, new models and versions may have emerged since my last update, so it's a good practice to check the latest developments in the NLP community.
+
+# Q8. Top 10 transformer models for NLP tasks?
+Ans: These models have been influential in the field and have served as building blocks for a wide range of NLP applications:
+
+1. **BERT (Bidirectional Encoder Representations from Transformers):** BERT introduced bidirectional pre-training and has set the standard for many NLP tasks, including text classification, named entity recognition, and question answering.
+
+2. **GPT-3 (Generative Pre-trained Transformer 3):** GPT-3, developed by OpenAI, is one of the largest transformer models, known for its versatile performance across a wide range of NLP tasks, including text generation, translation, and summarization.
+
+3. **T5 (Text-to-Text Transfer Transformer):** T5 is designed for text-to-text tasks, where both inputs and outputs are in a text format. It's widely used for translation, summarization, and question answering.
+
+4. **XLNet:** XLNet introduced a permutation-based training approach and has achieved strong performance in text classification, question answering, and language modeling tasks.
+
+5. **RoBERTa (A Robustly Optimized BERT Pretraining Approach):** RoBERTa is an optimized variant of BERT that outperforms BERT on several NLP benchmarks, including text classification and named entity recognition.
+
+6. **ELECTRA (Efficiently Learning an Encoder that Classifies Token Replacements Accurately):** ELECTRA focuses on training efficiency and can be applied to various NLP tasks, including text classification and question answering.
+
+7. **ALBERT (A Lite BERT for Self-supervised Learning of Language Representations):** ALBERT is designed to be memory-efficient and performs well in various NLP tasks, similar to BERT.
+
+8. **CTRL (Conditional Transformer Language Model):** CTRL is specifically designed for generating controlled and domain-specific text. It's valuable for generating custom content and chatbots.
+
+9. **DistilBERT:** DistilBERT is a distilled version of BERT that provides a good balance between performance and model size, making it suitable for resource-constrained applications.
+
+10. **CamemBERT:** CamemBERT is a variant of BERT specifically tailored for French language tasks and has achieved impressive results in French NLP benchmarks.
+
+Please note that the landscape of transformer models in NLP is rapidly evolving, and newer models may have been introduced since my last update. Additionally, fine-tuned versions and domain-specific models derived from these base models are commonly used for various NLP tasks. The choice of the most suitable model often depends on the specific task, dataset, and computational resources available.
