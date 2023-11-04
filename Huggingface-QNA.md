@@ -468,4 +468,61 @@ Full supervised fine-tuning is a powerful technique because it leverages the kno
 
 This approach is commonly used in NLP for tasks like text classification, sentiment analysis, and other natural language understanding tasks, where labeled data is available but fine-tuning a pre-trained model can save considerable effort and improve performance compared to training a model from scratch.
 
+# Q15. What is pipeline in Huggingface?
+Ans: In Hugging Face's Transformers library, a "pipeline" is a high-level, user-friendly API that allows you to perform a wide range of natural language processing (NLP) tasks with pre-trained models. Hugging Face's Transformers library is a popular open-source library for working with state-of-the-art NLP models, including models for tasks like text classification, translation, question-answering, summarization, and more.
 
+The pipeline API simplifies the process of using these models by abstracting away many of the technical details. With a few lines of code, you can easily perform various NLP tasks without needing to manually load models, preprocess data, and post-process model outputs. Some common pipelines available in Hugging Face's Transformers library include:
+
+1. Text Classification Pipeline: For tasks like sentiment analysis, spam detection, and text categorization.
+
+2. Named Entity Recognition (NER) Pipeline: For identifying entities (such as names of people, organizations, and locations) in text.
+
+3. Question Answering Pipeline: For answering questions based on a given context or passage.
+
+4. Text Generation Pipeline: For generating text, which can be used for tasks like chatbots, text completion, and creative writing.
+
+5. Translation Pipeline: For translating text between different languages.
+
+To use a pipeline in Hugging Face, you typically provide the task-specific input to the pipeline, and it automatically selects the appropriate pre-trained model and processes the input for you. The output is the result of the model's prediction for the given task.
+
+Here's a simplified example of using the text classification pipeline:
+
+```python
+from transformers import pipeline
+
+classifier = pipeline("sentiment-analysis")
+result = classifier("I love this product!")
+
+print(result)
+```
+
+The above code initializes a sentiment analysis pipeline, and when you provide a text input, it returns the sentiment of the text, such as "positive," "negative," or "neutral." The pipeline takes care of loading the appropriate pre-trained model and processing the text.
+
+Hugging Face's pipeline feature makes it easy for developers and researchers to use state-of-the-art NLP models without needing to delve into the intricacies of model architecture and implementation.
+
+# Q16. What default models Pipeline uses for different tasks?
+Ans: Below are some examples of default models used in different pipelines for common NLP tasks, but keep in mind that these defaults may change in newer versions of the Transformers library:
+
+1. **Text Classification Pipeline (Sentiment Analysis, Text Categorization):**
+   - Default Model: "distilbert-base-uncased"
+   - This model is a smaller and faster version of BERT, fine-tuned on sentiment analysis and text classification datasets.
+
+2. **Named Entity Recognition (NER) Pipeline:**
+   - Default Model: "dbmdz/bert-large-cased-finetuned-conll03-english"
+   - This model is fine-tuned for NER on the CoNLL03 dataset.
+
+3. **Question Answering Pipeline:**
+   - Default Model: "bert-large-uncased-whole-word-masking-finetuned-squad"
+   - This model is fine-tuned for question answering on the SQuAD (Stanford Question Answering Dataset) dataset.
+
+4. **Text Generation Pipeline:**
+   - Default Model: "gpt2"
+   - This is the GPT-2 model, a popular autoregressive text generation model. The pipeline can be used for tasks like chatbot responses and creative text generation.
+
+5. **Translation Pipeline:**
+   - Default Model: "t5-small"
+   - The "t5-small" model is a variant of the T5 (Text-to-Text Transfer Transformer) model, which is designed for various text-to-text tasks, including translation.
+
+Please note that Hugging Face may update and improve default models over time. You can check the specific default models for a given pipeline in the official Hugging Face Transformers documentation or by inspecting the `model.config` attribute of the pipeline object, as shown in the previous response.
+
+Keep in mind that you can always customize the model used in a pipeline by specifying a different model name or path when creating the pipeline, allowing you to use a model that best suits your specific needs.
