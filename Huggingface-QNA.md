@@ -526,3 +526,35 @@ Ans: Below are some examples of default models used in different pipelines for c
 Please note that Hugging Face may update and improve default models over time. You can check the specific default models for a given pipeline in the official Hugging Face Transformers documentation or by inspecting the `model.config` attribute of the pipeline object, as shown in the previous response.
 
 Keep in mind that you can always customize the model used in a pipeline by specifying a different model name or path when creating the pipeline, allowing you to use a model that best suits your specific needs.
+
+# Q17. What is AutoModelForCausalLM in LLMs?
+Ans: `AutoModelForCausalLM` is a class provided by the Hugging Face Transformers library, which is a popular library for working with Large Language Models (LLMs). This class is used for autoregressive language modeling tasks, where the goal is to generate sequences of text one token at a time, with each token being dependent on the previously generated tokens. In autoregressive language modeling, the model generates text in a causal or sequential manner, which is why it's called "causal language modeling."
+
+Here's what the components of the class name mean:
+
+- `AutoModel`: This part of the class name indicates that it's a generic model class that can be used with a variety of pre-trained models, including different architectures like GPT-2, GPT-3, and others.
+
+- `ForCausalLM`: This part of the class name indicates that the model is specifically designed for causal language modeling. In causal language modeling, the model predicts the next token in a sequence based on the preceding tokens, and it's often used for tasks like text generation, completion, and dialogue generation.
+
+`AutoModelForCausalLM` is designed to be a flexible interface that can be used with different autoregressive models, and you can load a specific pre-trained model by specifying its name using the Hugging Face Transformers library. Once loaded, you can use this model to generate text one token at a time by providing an initial prompt and iteratively sampling the next token based on the model's predictions.
+
+Here's a simple example of how to load an `AutoModelForCausalLM` and generate text using it:
+
+```python
+from transformers import AutoModelForCausalLM, AutoTokenizer
+
+model_name = "gpt2"  # You can specify the model you want to use
+tokenizer = AutoTokenizer.from_pretrained(model_name)
+model = AutoModelForCausalLM.from_pretrained(model_name)
+
+# Define an initial prompt
+prompt = "Once upon a time,"
+
+# Generate text by sampling tokens
+generated_text = model.generate(tokenizer.encode(prompt), max_length=100, num_return_sequences=1)
+generated_text = tokenizer.decode(generated_text[0], skip_special_tokens=True)
+
+print(generated_text)
+```
+
+In this example, we load an `AutoModelForCausalLM` based on the GPT-2 architecture and use it to generate text given an initial prompt. The model predicts the next token in a causal and autoregressive manner to generate coherent and contextually relevant text.
