@@ -34,3 +34,17 @@ Tiktoken is especially valuable for developers and users who want to manage thei
 
 You can find the Tiktoken library on GitHub and refer to OpenAI's documentation for usage examples and guidelines on how to implement it in your projects. This tool can be particularly useful when working with text generation models to control and monitor token consumption.
 
+# Q3. What is the difference between TokenTextSplitter, and SentenceSplitter?
+Ans: TokenTextSplitter and SentenceSplitter are tools or components used for different purposes in natural language processing, and they serve distinct roles when working with text data.
+
+1. **TokenTextSplitter**:
+   - **Tokenization**: TokenTextSplitter is primarily associated with the process of tokenization. Tokenization is the task of breaking a text document into smaller units called tokens. Tokens can be words, subwords, or even characters, depending on the chosen tokenization method.
+   - **Flexible Tokenization**: TokenTextSplitter allows you to split text into tokens according to a particular tokenization strategy or tokenizer, which can be customized based on the specific requirements of a natural language processing task. You can choose tokenizers like WordPiece, Byte Pair Encoding (BPE), SentencePiece, or others, depending on your needs.
+   - **Commonly Used in Language Models**: TokenTextSplitter is frequently used in language models like BERT, GPT, and others, where text input is tokenized into smaller units for processing and analysis.
+
+2. **SentenceSplitter**:
+   - **Sentence Segmentation**: SentenceSplitter, on the other hand, is primarily used for sentence segmentation or splitting. Sentence segmentation is the process of dividing a block of text into individual sentences. Each sentence is typically considered a separate unit for analysis, translation, or other language-related tasks.
+   - **Sentences as Units**: SentenceSplitter is used when you want to work with sentences as discrete units and perform tasks like sentiment analysis, language translation, or summarization on a per-sentence basis.
+   - **May Use Language-Specific Rules**: SentenceSplitter often employs language-specific rules, punctuation patterns, and heuristics to identify the boundaries between sentences in a text document.
+
+In summary, TokenTextSplitter focuses on breaking text into smaller units (tokens) based on a tokenization strategy, while SentenceSplitter focuses on identifying and isolating individual sentences within a text document. The choice between them depends on the specific needs of your natural language processing task.
