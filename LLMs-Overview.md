@@ -349,3 +349,6 @@ Ans: These models have been influential in the field and have served as building
 10. **CamemBERT:** CamemBERT is a variant of BERT specifically tailored for French language tasks and has achieved impressive results in French NLP benchmarks.
 
 Please note that the landscape of transformer models in NLP is rapidly evolving, and newer models may have been introduced since my last update. Additionally, fine-tuned versions and domain-specific models derived from these base models are commonly used for various NLP tasks. The choice of the most suitable model often depends on the specific task, dataset, and computational resources available.
+
+# Q9. List out different Leaderboard related to LLMs.
+Ans : [Huggingface's Massive Text Embedding Benchmark (MTEB) Leaderboard](https://huggingface.co/spaces/mteb/leaderboard)
