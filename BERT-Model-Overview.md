@@ -52,3 +52,20 @@ model = torch.nn.Sequential(bert_encoder, decoder_layers, output_layer)
 ```
 
 This is a simplified example, and the actual implementation will vary based on your specific task and requirements. Be sure to adjust the architecture and training process to suit your task and dataset.
+
+# Q3. How BERT is different than transformers?
+Ans: BERT (Bidirectional Encoder Representations from Transformers) is a specific model architecture that belongs to the broader family of Transformer models. Transformers are a class of neural network architectures designed for various natural language processing (NLP) tasks. BERT is different from the original Transformer model in several ways:
+
+1. **Bidirectional Pretraining:** BERT is a bidirectional model, which means it can consider both left and right context words simultaneously during pretraining. This is in contrast to the original Transformer model, which uses a unidirectional (left-to-right or right-to-left) self-attention mechanism. Bidirectional pretraining allows BERT to capture contextual information more effectively.
+
+2. **Pretraining Objectives:** BERT uses two pretraining objectives, known as the Masked Language Model (MLM) and Next Sentence Prediction (NSP). The MLM task involves predicting masked words in a sentence, encouraging the model to understand context and relationships between words. The NSP task involves predicting whether two sentences are consecutive in a text corpus, helping BERT capture sentence-level context.
+
+3. **Lack of Positional Encodings:** BERT does not use positional encodings as explicitly as the original Transformer model. Transformers use positional embeddings to convey the position of words in a sequence. BERT relies solely on the bidirectional self-attention mechanism to capture word order and context.
+
+4. **No Sequential Information:** BERT is designed for unsupervised pretraining and can process text sequences in any order. In contrast, the original Transformer model is typically used in a supervised setting for tasks like sequence-to-sequence translation, where sequential information is vital.
+
+5. **Two-Phase Fine-Tuning:** BERT is often used in a two-phase fine-tuning process. In the first phase, the model is fine-tuned on a large corpus with a specific task's dataset (e.g., text classification or named entity recognition). In the second phase, the fine-tuned model is further adapted to the target task with a smaller dataset. This two-phase fine-tuning approach is common in BERT-based NLP applications.
+
+6. **Large-Scale Pretraining:** BERT models are pretrained on massive amounts of text data, often with hundreds of gigabytes of text. The scale of pretraining data for BERT models is typically larger than that used for traditional Transformers.
+
+Overall, BERT is a significant advancement in the field of NLP, and its bidirectional nature and pretraining objectives have made it a foundation for various NLP tasks, including text classification, question answering, and text generation. While it shares some architectural elements with the original Transformer model, BERT's key innovations make it a more powerful tool for capturing contextual information and understanding natural language.
