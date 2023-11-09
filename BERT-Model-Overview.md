@@ -145,3 +145,11 @@ Ans: BERT (Bidirectional Encoder Representations from Transformers) is a specifi
 6. **Large-Scale Pretraining:** BERT models are pretrained on massive amounts of text data, often with hundreds of gigabytes of text. The scale of pretraining data for BERT models is typically larger than that used for traditional Transformers.
 
 Overall, BERT is a significant advancement in the field of NLP, and its bidirectional nature and pretraining objectives have made it a foundation for various NLP tasks, including text classification, question answering, and text generation. While it shares some architectural elements with the original Transformer model, BERT's key innovations make it a more powerful tool for capturing contextual information and understanding natural language.
+
+# Q4. Do all BERT variant models don't have a decoder?
+Ans: That's correct; BERT (Bidirectional Encoder Representations from Transformers) and its variant models, by design, do not have a decoder component. BERT is an encoder-only model, and it focuses on pre-training the encoder to understand the bidirectional context in text.
+
+In the original BERT model and its variants like RoBERTa, DistilBERT, and ALBERT, the primary goal is to encode text into contextual embeddings. These embeddings can be fine-tuned for various natural language processing (NLP) tasks, such as text classification, named entity recognition, and question-answering. The encoder portion of these models captures contextual information from both the left and right sides of each token in the input sequence.
+
+BERT's encoder-only architecture is in contrast to models like GPT (Generative Pre-trained Transformer), which are decoder-based models designed for autoregressive text generation. BERT's design is particularly well-suited for tasks where understanding contextual information in the input text is important, making it a popular choice for a wide range of NLP applications.
+
