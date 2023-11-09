@@ -19,7 +19,9 @@ Ans: The Transformer architecture is a deep learning model that has revolutioniz
 
      - **Position-wise Feed-Forward Networks:** After the attention mechanism, the model employs Position-wise Feed-Forward Networks. These networks process the information captured by the attention mechanism in a position-specific manner. They involve two linear transformations with a ReLU activation in between.
 
-     - **Addition of Residual Connections and Layer Normalization:** Similar to step 2, residual connections and layer normalization are applied around the Position-wise Feed-Forward Networks too.
+     - **Addition of Residual Connections and Layer Normalization:**  
+        - The normalization step helps stabilize the training process by ensuring that the inputs to each layer have a consistent scale, which aids in faster convergence during training.
+        - Residual connections facilitate the flow of information through the network, mitigating the vanishing gradient problem. This allows for more effective training of deep networks.
 
 **4. Decoder Layers:**
    - The decoder layers mirror the encoder layers but include an additional Encoder-Decoder Attention layer. The attention mechanism in the decoder is masked to prevent attending to future tokens.
