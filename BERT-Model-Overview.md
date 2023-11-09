@@ -26,10 +26,21 @@ BERT (Bidirectional Encoder Representations from Transformers) is a powerful pre
    - BERT is based on the Transformer architecture, which includes multiple layers of self-attention mechanisms.
 
 7. **Encoder Layers:**
-   - BERT comprises multiple encoder layers, typically 12 or 24 in the original BERT models. Each encoder layer includes:
-     - **Multi-Head Self-Attention Mechanism:** This mechanism allows each token to attend to different positions in the input sequence, capturing both local and global dependencies.
-     - **Position-wise Feed-Forward Networks:** These networks process the information captured by the attention mechanism in a position-specific manner.
-     - **Layer Normalization and Residual Connections:** After each sub-layer (attention and feed-forward), Layer Normalization is applied, and a residual connection is used to combine the output of the sub-layer with its input.
+   - BERT's Encoder Layers consist of the following components, with a focus on the Position-wise Feed-Forward Networks:
+
+     - **A. Multi-Head Self-Attention Mechanism:** The Multi-Head Self-Attention Mechanism allows each token to attend to different positions in the input sequence, capturing both local and global dependencies. It involves linear projections for Query (Q), Key (K), and Value (V) vectors, parallel processing across attention heads, and a concatenation and linear transformation step.
+
+     - **B. Position-wise Feed-Forward Networks:** After the attention mechanism, each encoder layer includes Position-wise Feed-Forward Networks. These networks are designed to process the information captured by the attention mechanism in a position-specific manner.
+
+     - **C. Layer Normalization and Residual Connections:**
+       - **Layer Normalization:**
+           - After each sub-layer (both attention and feed-forward), Layer Normalization is applied independently to each dimension of the input. Layer Normalization normalizes the values across features for each token.
+           - The normalization step helps stabilize the training process by ensuring that the inputs to each layer have a consistent scale, which aids in faster convergence during training.
+
+       - **Residual Connections:**
+           - Residual connections, also known as skip connections, are employed around each sub-layer in the encoder. A residual connection involves adding the input of the sub-layer to its output.
+           - Mathematically, if \(x\) is the input and \(F(x)\) is the output of a sub-layer (like attention or feed-forward), the output of the entire sub-layer is \(x + F(x)\).
+           - Residual connections facilitate the flow of information through the network, mitigating the vanishing gradient problem. This allows for more effective training of deep networks.
 
 8. **Attention Mechanism:**
    - The attention mechanism is a fundamental part of each encoder layer. It enables each token to consider the context of other tokens in the sequence, capturing both preceding and succeeding tokens' information bidirectionally.
