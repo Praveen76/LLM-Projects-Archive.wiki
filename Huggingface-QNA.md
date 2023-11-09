@@ -384,7 +384,7 @@ Full supervised fine-tuning is a powerful technique because it leverages the kno
 
 This approach is commonly used in NLP for tasks like text classification, sentiment analysis, and other natural language understanding tasks, where labeled data is available but fine-tuning a pre-trained model can save considerable effort and improve performance compared to training a model from scratch.
 
-# Q17. What is AutoModelForCausalLM in LLMs?
+# Q11. What is AutoModelForCausalLM in LLMs?
 Ans: `AutoModelForCausalLM` is a class provided by the Hugging Face Transformers library, which is a popular library for working with Large Language Models (LLMs). This class is used for autoregressive language modeling tasks, where the goal is to generate sequences of text one token at a time, with each token being dependent on the previously generated tokens. In autoregressive language modeling, the model generates text in a causal or sequential manner, which is why it's called "causal language modeling."
 
 Here's what the components of the class name mean:
