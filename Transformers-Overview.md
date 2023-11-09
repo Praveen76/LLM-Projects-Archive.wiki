@@ -12,13 +12,14 @@ Ans: The Transformer architecture is a deep learning model that has revolutioniz
 
 **3. Encoder Layers:**
    - The below steps are repeated in multiple encoder layers. Each encoder layer independently processes the input sequence and captures different aspects of the relationships between tokens.
-     - **Multi-Head Self-Attention Mechanism (Encoder):** The core of the Transformer model is the Multi-Head Self-Attention Mechanism. In this step, the model computes attention scores for each token in the sequence, allowing it to focus on different parts of the input sequence. It involves linear projections for Query (Q), Key (K), and Value (V) vectors, parallel processing across attention heads, and a concatenation and linear transformation step.
 
-     - **Addition of Residual Connections and Layer Normalization (Encoder):** Residual connections (skip connections) are added around each sub-layer (including the Multi-Head Self-Attention Mechanism), facilitating the flow of information through the network. Layer Normalization is applied independently to each dimension of the input after each sub-layer.
+     - **Multi-Head Self-Attention Mechanism:** The core of the Transformer model is the Multi-Head Self-Attention Mechanism. In this step, the model computes attention scores for each token in the sequence, allowing it to focus on different parts of the input sequence. It involves linear projections for Query (Q), Key (K), and Value (V) vectors, parallel processing across attention heads, and a concatenation and linear transformation step.
 
-     - **Position-wise Feed-Forward Networks (Encoder):** After the attention mechanism, the model employs Position-wise Feed-Forward Networks. These networks process the information captured by the attention mechanism in a position-specific manner. They involve two linear transformations with a ReLU activation in between.
+     - **Addition of Residual Connections and Layer Normalization:** Residual connections (skip connections) are added around each sub-layer (including the Multi-Head Self-Attention Mechanism), facilitating the flow of information through the network. Layer Normalization is applied independently to each dimension of the input after each sub-layer.
 
-  - **Addition of Residual Connections and Layer Normalization (Encoder):** Similar to step 4, residual connections and layer normalization are applied around the Position-wise Feed-Forward Networks.
+     - **Position-wise Feed-Forward Networks:** After the attention mechanism, the model employs Position-wise Feed-Forward Networks. These networks process the information captured by the attention mechanism in a position-specific manner. They involve two linear transformations with a ReLU activation in between.
+
+     - **Addition of Residual Connections and Layer Normalization:** Similar to step 2, residual connections and layer normalization are applied around the Position-wise Feed-Forward Networks too.
 
 **4. Decoder Layers:**
    - The decoder layers mirror the encoder layers but include an additional Encoder-Decoder Attention layer. The attention mechanism in the decoder is masked to prevent attending to future tokens.
