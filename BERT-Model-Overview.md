@@ -5,8 +5,6 @@ BERT (Bidirectional Encoder Representations from Transformers) is a powerful pre
 
 ![BERTArchDiag](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/IMG_0064.png)
 
-You're absolutely right, and I appreciate your patience. Let's clarify the organization:
-
 1. **Tokenization:**
    - Input text is tokenized into smaller units, often words or subwords, using WordPiece tokenization.
 
@@ -25,20 +23,23 @@ You're absolutely right, and I appreciate your patience. Let's clarify the organ
      - **Next Sentence Prediction (NSP):** Pairs of sentences are used during pre-training, and the model is trained to predict whether the second sentence follows the first in the original document. This helps the model understand relationships between sentences.
 
 6. **Architecture:**
-   - BERT is based on the Transformer architecture, which consists of multiple layers of self-attention mechanisms.
+   - BERT is based on the Transformer architecture, which includes multiple layers of self-attention mechanisms.
 
 7. **Encoder Layers:**
    - BERT comprises multiple encoder layers, typically 12 or 24 in the original BERT models. Each encoder layer includes:
      - **Multi-Head Self-Attention Mechanism:** This mechanism allows each token to attend to different positions in the input sequence, capturing both local and global dependencies.
      - **Position-wise Feed-Forward Networks:** These networks process the information captured by the attention mechanism in a position-specific manner.
+     - **Layer Normalization and Residual Connections:** After each sub-layer (attention and feed-forward), Layer Normalization is applied, and a residual connection is used to combine the output of the sub-layer with its input.
 
-   - **Attention Mechanism and Pooling:**
-     - The Attention Mechanism and Pooling are integral parts of the Encoder Layers. The attention mechanism captures contextual information, and pooling (such as mean or max pooling) can be applied for certain tasks to obtain a fixed-size representation of the entire input sequence.
+8. **Attention Mechanism:**
+   - The attention mechanism is a fundamental part of each encoder layer. It enables each token to consider the context of other tokens in the sequence, capturing both preceding and succeeding tokens' information bidirectionally.
 
-8. **Fine-tuning for Specific Tasks:**
+9. **Pooling:**
+   - For certain tasks, BERT may use pooling techniques (such as mean or max pooling) to obtain a fixed-size representation of the entire input sequence.
+
+10. **Fine-tuning for Specific Tasks:**
     - After pre-training, BERT is fine-tuned on specific tasks like text classification, named entity recognition, or question answering. Task-specific layers are added on top of the pre-trained BERT model during fine-tuning.
 
-In this organization, the Attention Mechanism and Pooling are explicitly mentioned as integral parts of the Encoder Layers step. If you have any further questions or need additional clarification, feel free to ask!
 
 # Q1.a: Can you elaborate on Pooling discussed above?
 Ans: Pooling in the context of BERT (and other neural network models) is a technique used to condense or summarize the information from the entire sequence into a fixed-size representation. This is especially useful when the model needs to produce a single output for tasks like text classification or sentence-level representations.
