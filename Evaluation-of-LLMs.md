@@ -108,3 +108,61 @@ Ans: When evaluating the performance of Large Language Models (LLMs) on text sum
    - **Human Evaluation:** While automated metrics like ROUGE are valuable, they might not fully capture the nuanced aspects of a good summary. Human evaluation, involving expert annotators assessing the quality of summaries, remains an important complementary approach.
 
 In summary, ROUGE, particularly ROUGE-N and ROUGE-L, is a common and appropriate choice for evaluating LLMs on text summarization tasks. However, it's often beneficial to use multiple metrics and consider the specific requirements of the task for a comprehensive evaluation.
+
+# Q3: What evaluation metrics will be good for assessing LLMs' performance on the Text Generation task? Let's say, the text generation task involves answering customers' "questions" using the "Contexts".
+Ans: For assessing Large Language Models (LLMs) on text generation tasks, especially in the context of answering customer questions using provided contexts, a combination of metrics can be valuable. Here are some commonly used evaluation metrics for text generation tasks:
+
+1. **BLEU (Bilingual Evaluation Understudy):**
+   - **Advantages:**
+     - Measures n-gram precision between the generated text and reference text.
+     - Widely used and easy to understand.
+   - **Considerations:**
+     - Higher BLEU scores indicate better precision, but it may not capture fluency or context coherence.
+
+2. **ROUGE (Recall-Oriented Understudy for Gisting Evaluation):**
+   - **Advantages:**
+     - Evaluates content overlap, including n-gram overlap (ROUGE-N) and longest common subsequence (ROUGE-L).
+     - Useful for assessing the informativeness of generated responses.
+   - **Considerations:**
+     - Higher ROUGE scores indicate better content overlap.
+
+3. **METEOR (Metric for Evaluation of Translation with Explicit ORdering):**
+   - **Advantages:**
+     - Considers precision, recall, and additional linguistic features (stemming, synonyms).
+     - Can provide insights into fluency and lexical diversity.
+   - **Considerations:**
+     - Higher METEOR scores indicate better overall performance.
+
+4. **CIDEr (Consensus-based Image Description Evaluation):**
+   - **Advantages:**
+     - Originally designed for image captioning but applicable to text generation tasks.
+     - Focuses on consensus-based evaluation, considering diversity in generated responses.
+   - **Considerations:**
+     - Higher CIDEr scores indicate better diversity and consensus.
+
+5. **BLEU-4 (BLEU with 4-grams):**
+   - **Advantages:**
+     - BLEU-4 specifically considers precision with 4-grams, providing a more detailed assessment of higher-order n-grams.
+   - **Considerations:**
+     - Higher BLEU-4 scores indicate better precision with longer sequences.
+
+6. **Perplexity:**
+   - **Advantages:**
+     - Measures how well a probability distribution or language model predicts a sample.
+     - Lower perplexity values indicate better model performance.
+   - **Considerations:**
+     - Provides insights into the model's ability to generate text that fits the observed data.
+
+7. **Human Evaluation:**
+   - **Advantages:**
+     - Incorporates human judgment to assess the quality, coherence, and relevance of generated responses.
+     - Useful for capturing aspects that automated metrics may miss.
+   - **Considerations:**
+     - Time-consuming and subjective, but valuable for obtaining a holistic evaluation.
+
+**Considerations:**
+- **Task-Specific Metrics:** Depending on the specific requirements of your task (e.g., context coherence, informativeness), you might prioritize certain metrics over others.
+- **Combination of Metrics:** Using a combination of metrics provides a more comprehensive evaluation, capturing different aspects of text generation quality.
+- **Human-in-the-Loop:** Human evaluation, even if conducted on a subset of samples, can offer valuable insights into the user-centric aspects of text generation.
+
+In summary, a combination of BLEU, ROUGE, METEOR, CIDEr, and perplexity, along with human evaluation, can provide a thorough assessment of LLMs on your text generation task. Adjust the emphasis on metrics based on the specific characteristics and goals of your task.
