@@ -46,3 +46,65 @@ METEOR is another metric used for evaluating machine translation. It considers p
 **Score Interpretation:**
 - For all these metrics, a higher score generally indicates better performance.
 - The specific interpretation of a "good" score can depend on the task and dataset. It's often helpful to establish a baseline using human-generated reference summaries or translations to gauge model performance.
+
+# Q2: All of the above scores seems to be utilizing n-grams to assess models' performances. Then, where's the actual difference among these scores?
+Ans: While ROUGE, BLEU, and METEOR all use n-grams as a basis for evaluation, they differ in the specific aspects they emphasize and the additional considerations they take into account. Here's a breakdown of the key differences:
+
+1. **ROUGE:**
+   - **Focus:** Primarily designed for text summarization tasks.
+   - **Emphasis:** Measures recall-oriented aspects, focusing on the overlap between the system-generated and reference summaries.
+   - **Variants:**
+     - ROUGE-N: Measures overlap of n-grams (unigrams, bigrams, etc.).
+     - ROUGE-L: Emphasizes the overlap of the longest common subsequence.
+     - ROUGE-W: Uses a weighted overlap to give more importance to certain n-grams.
+
+2. **BLEU:**
+   - **Focus:** Originally designed for machine translation but widely used in various text generation tasks.
+   - **Emphasis:** Emphasizes precision, measuring how many n-grams in the system-generated text are also present in the reference text.
+   - **Variants:**
+     - BLEU-N: Measures precision based on n-gram overlap.
+     - BLEU-BP: Introduces a brevity penalty to account for overly short translations.
+
+3. **METEOR:**
+   - **Focus:** Initially designed for machine translation but also applied to other tasks.
+   - **Emphasis:** Considers precision, recall, and penalty terms, incorporating stemming and word order.
+   - **Variants:**
+     - METEOR-P: Precision based on unigram matching.
+     - METEOR-R: Recall based on unigram matching.
+     - METEOR-F: Harmonic mean of precision and recall.
+
+**Key Differences:**
+   - **ROUGE vs. BLEU:** ROUGE emphasizes recall, measuring how much of the reference text is covered by the system-generated text. BLEU emphasizes precision, measuring how much of the system-generated text matches the reference.
+   - **ROUGE vs. METEOR:** ROUGE focuses on overlap and common subsequences. METEOR adds considerations for stemming and word order, making it more comprehensive.
+   - **BLEU vs. METEOR:** BLEU mainly focuses on precision and brevity, while METEOR adds recall and incorporates more linguistic features like stemming.
+
+In summary, while they all utilize n-grams, the specific variants and additional features make each metric suitable for different aspects of evaluating machine-generated text. The choice of metric often depends on the task at hand and the characteristics of the generated text. It's common to use a combination of metrics for a more comprehensive evaluation.
+
+# Q3: So, which among these scores would be the right evaluation metric to assess LLMs' performance on text summarization tasks?
+Ans: When evaluating the performance of Large Language Models (LLMs) on text summarization tasks, the choice of evaluation metric depends on the specific goals and requirements of the task. However, ROUGE is a widely used metric in the context of text summarization, and ROUGE-N and ROUGE-L are commonly employed. Here's why:
+
+1. **ROUGE-N (N-gram Overlap):**
+   - **Advantages:**
+     - Reflects how well the generated summary overlaps with the reference summary in terms of n-grams.
+     - Provides insight into the precision of the generated summary by measuring the overlap at different n-gram levels.
+   - **Considerations:**
+     - Higher ROUGE-N scores indicate a better match with the reference summary.
+
+2. **ROUGE-L (Longest Common Subsequence):**
+   - **Advantages:**
+     - Takes into account the longest common subsequence, which is less sensitive to word order variations.
+     - Captures the content overlap between the generated and reference summaries.
+   - **Considerations:**
+     - A higher ROUGE-L score indicates better content overlap.
+
+**Why ROUGE for Summarization:**
+   - **Emphasis on Content Overlap:** Summarization tasks aim to generate concise and informative summaries that capture the key content of the source text. ROUGE, especially ROUGE-N and ROUGE-L, focuses on content overlap and is well-aligned with this goal.
+   - **Widely Used in Summarization Research:** ROUGE has been widely used in the research community for summarization evaluations, providing a common metric for comparing different summarization models and approaches.
+
+**Considerations:**
+   - **Task-Specific Requirements:** Depending on specific requirements or characteristics of the summarization task, other metrics like BLEU or METEOR might be considered. For example, if linguistic fluency and word choice are crucial, BLEU might provide additional insights.
+
+**Additional Note:**
+   - **Human Evaluation:** While automated metrics like ROUGE are valuable, they might not fully capture the nuanced aspects of a good summary. Human evaluation, involving expert annotators assessing the quality of summaries, remains an important complementary approach.
+
+In summary, ROUGE, particularly ROUGE-N and ROUGE-L, is a common and appropriate choice for evaluating LLMs on text summarization tasks. However, it's often beneficial to use multiple metrics and consider the specific requirements of the task for a comprehensive evaluation.
