@@ -1,13 +1,12 @@
 # Q1. Explain LORA and QLORA for LLMs finetuning.
 Ans: 
-### Low-Rank Adaptation (LoRA):
+### **LoRA** (Low-Rank Adaptation) is a widely used, parameter-efficient fine-tuning technique for training custom LLMs. It is used to adapt a pre-trained LLM to a new task by adding a small number of task-specific parameters. LoRA is based on the low-rank matrix factorization technique, which reduces the number of parameters required for fine-tuning. [This technique has been shown to be effective in reducing the number of parameters required for fine-tuning, while maintaining or improving the performance of the model ](https://lightning.ai/pages/community/lora-insights/)¹².
 
-In the context of neural network models, low-rank adaptation often refers to techniques that involve adjusting the parameters of a pre-trained model during the fine-tuning process. Instead of updating all the parameters, low-rank adaptation methods might focus on updating a subset of parameters, particularly those with a lower rank or importance. This can be beneficial when fine-tuning on a smaller dataset or a specific task, as it allows the model to adapt to new information without overfitting.
+**QLoRA** (Quantized Low-Rank Adaptation) is an extension of LoRA that further reduces the memory requirements of fine-tuning LLMs. QLoRA first quantizes the LLM to 4-bit to reduce its size and then performs LoRA training in 32-bit precision for effectiveness. Weights temporarily revert to 32-bit. Weights are quantized and de-quantized in a stepwise manner to manage GPU memory. QLoRA enables efficient fine-tuning of giant LLMs on typical GPUs ²⁴.
 
-### Quantized Low-Rank Adaptation (QLoRA):
 
-Quantization generally involves reducing the precision of weights in a neural network, often from floating-point to lower-bit fixed-point representations. Quantized Low-Rank Adaptation may combine low-rank techniques with quantization methods during the fine-tuning process.
-
-Quantization can lead to model size reduction and computational efficiency but may introduce challenges related to loss of precision. Combining quantization with low-rank adaptation might be a strategy to strike a balance between model efficiency and maintaining sufficient expressiveness.
-
-Again, for the latest and most accurate information on LoRA and QLoRA in the context of language model fine-tuning, it's recommended to refer to the recent literature or documentation from researchers or organizations actively working in the field of natural language processing.
+Source:[1](https://lightning.ai/pages/community/lora-insights/)1/[2](https://www.predera.com/blog/llm-finetuning-with-lora-and-qlora)023
+(1) Finetuning LLMs with LoRA and QLoRA: Insights from Hundreds of .... https://lightning.ai/pages/community/lora-insights/.
+([2](https://www.predera.com/blog/llm-finetuning-with-lora-and-qlora)) LLM finetuning with LoRA and QLoRA - predera.com. https://www.predera.com/blog/llm-finetuning-with-lora-and-qlora.
+([3](https://arxiv.org/abs/2305.14314)) [2305.14314] QLoRA: Efficient Finetuning of Quantized LLMs - arXiv.org. https://arxiv.org/abs/2305.14314.
+(4) Interactive Study with Conversation1st.ai — QLoRA: Efficient Finetuning .... https://medium.com/@tonytong.ai/interactive-study-with-conversation1st-ai-qlora-efficient-finetuning-of-quantized-llms-7b50cb31ea19.
