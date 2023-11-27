@@ -166,3 +166,7 @@ Ans: For assessing Large Language Models (LLMs) on text generation tasks, especi
 - **Human-in-the-Loop:** Human evaluation, even if conducted on a subset of samples, can offer valuable insights into the user-centric aspects of text generation.
 
 In summary, a combination of BLEU, ROUGE, METEOR, CIDEr, and perplexity, along with human evaluation, can provide a thorough assessment of LLMs on your text generation task. Adjust the emphasis on metrics based on the specific characteristics and goals of your task.
+
+
+
+
