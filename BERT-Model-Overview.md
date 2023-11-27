@@ -51,8 +51,48 @@ BERT (Bidirectional Encoder Representations from Transformers) is a powerful pre
 10. **Fine-tuning for Specific Tasks:**
     - After pre-training, BERT is fine-tuned on specific tasks like text classification, named entity recognition, or question answering. Task-specific layers are added on top of the pre-trained BERT model during fine-tuning.
 
+# Q 1.a1) What is Query, Key, and value in above explanation?
+Ans: In the context of the attention mechanism, Query (Q), Key (K), and Value (V) are vectors associated with each word in the input sequence. These vectors are used to compute attention scores, which, in turn, are used to determine the weighted sum of values for each word. Here's a breakdown of each component:
 
-# Q1.a: Can you elaborate on Pooling discussed above?
+1. **Query (Q):**
+   - The Query vector represents the word for which attention scores are being computed. It is derived from the original embedding vector of the word through a linear transformation. The Query vector is what you are querying against the Key vectors of other words in the sequence to determine their relevance.
+
+2. **Key (K):**
+   - The Key vector is associated with each word in the input sequence and is also obtained through a linear transformation of the original embedding vector. The Key vectors store information about the word that is used to measure its compatibility or similarity with other words in the sequence.
+
+3. **Value (V):**
+   - The Value vector is another linear transformation of the original embedding vector for each word. The Value vectors store the information that will be used to update the representation of the current word based on its relevance to other words in the sequence.
+
+In summary, the attention mechanism in BERT works by computing attention scores between the Query vector of one word and the Key vectors of all other words in the sequence. These attention scores are then used to obtain a weighted sum of the Value vectors, creating a contextually enriched representation for each word in the sequence. The use of Query, Key, and Value vectors allows the attention mechanism to capture complex relationships and dependencies between words in a bidirectional manner.
+
+# Q 1.a2) Please explain what is Query, Key, and value in laymen in above explanation.
+Ans: Sure, let's break down the concepts of Query, Key, and Value in a more accessible way using a metaphor: Imagine a group study session.
+
+1. **Query (Q):**
+   - **Metaphor:** You are the student asking a question.
+   - **Explanation:** The Query is like a student asking a question. You have a specific doubt or topic you're curious about. You're seeking information or attention from others.
+
+   - **Example:** You ask, "What's the main idea of this paragraph?" Here, your question is the query.
+
+2. **Key (K):**
+   - **Metaphor:** Each friend in the study group has a unique area of expertise.
+   - **Explanation:** The Key is like the knowledge each friend possesses. Each person (or word in a sequence) has a unique perspective or expertise on different topics.
+
+   - **Example:** One friend is great at history, another at math. If you have a history question, you'd pay more attention to the friend with history expertise. The areas of expertise are the keys.
+
+3. **Value (V):**
+   - **Metaphor:** The friends' answers to your questions.
+   - **Explanation:** The Value is the information or response you get from your friends. It's what you learn or gather based on the attention you gave to their expertise.
+
+   - **Example:** After asking your question, you receive answers from friends who know about the topic. The answers you receive are the values.
+
+**Putting it all together:**
+In this study group metaphor, you (the Query) ask questions to your friends (each with their unique Key representing their expertise). Your friends provide information or answers (Values) based on their knowledge (Keys).
+
+In BERT, the attention mechanism works similarly. Each word in a sentence has a Query, Key, and Value associated with it. The model uses these to pay attention to relevant words in the sequence, capturing the context and relationships between words in a bidirectional manner.
+
+
+# Q1.b: Can you elaborate on Pooling discussed above?
 Ans: Pooling in the context of BERT (and other neural network models) is a technique used to condense or summarize the information from the entire sequence into a fixed-size representation. This is especially useful when the model needs to produce a single output for tasks like text classification or sentence-level representations.
 
 In the case of BERT:
@@ -74,7 +114,7 @@ Pooling is employed to handle input sequences of varying lengths and to generate
 
 
 
-# Q1.b: Does BERT have a decoder?
+# Q1.c: Does BERT have a decoder?
 Ans: No, BERT (Bidirectional Encoder Representations from Transformers) does not have a decoder. BERT is a transformer-based model that is primarily designed for pre-training on large amounts of text data to learn contextual representations of words and subword units (e.g., WordPiece or Byte-Pair Encoding tokens). It focuses on the encoder part of the transformer architecture.
 
 In the original transformer architecture, as introduced in the paper "Attention Is All You Need" by Vaswani et al., the model consists of both an encoder and a decoder. The encoder processes the input sequence (e.g., the source language text), while the decoder generates the output sequence (e.g., the target language translation). This architecture is commonly used for sequence-to-sequence tasks like machine translation.
