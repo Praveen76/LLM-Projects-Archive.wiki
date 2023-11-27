@@ -1,7 +1,7 @@
 # Q1. Explain LORA and QLORA for LLMs finetuning.
-Ans: LORA (Learning from Pre-trained Representations through Augmentation) and QLORA are techniques used for fine-tuning Large Language Models (LLMs) such as GPT-3, BERT, or others for specific natural language processing (NLP) tasks. These methods emphasize data augmentation to improve the robustness and generalization of the models. Here's an explanation of both techniques:
+Ans: LORA (Low-Rank Adaptation) and QLORA are techniques used for fine-tuning Large Language Models (LLMs) such as GPT-3, BERT, or others for specific natural language processing (NLP) tasks. These methods emphasize data augmentation to improve the robustness and generalization of the models. Here's an explanation of both techniques:
 
-**LORA (Learning from Pre-trained Representations through Augmentation)**:
+**LORA (Low-Rank Adaptation)**:
 
 1. **Pre-training**: LORA begins with a pre-trained LLM. The LLM, like GPT-3 or BERT, has already learned a vast amount of general language knowledge from a large corpus of text.
 
@@ -12,7 +12,7 @@ Ans: LORA (Learning from Pre-trained Representations through Augmentation) and Q
    - **Evaluation and Validation**: The model is evaluated on a separate validation dataset to assess its performance and generalization.
    - **Testing and Deployment**: Once the model performs well on the validation dataset, it can be used for testing and deployed in production for real-world applications.
 
-**QLORA (Question Learning from Pre-trained Representations through Augmentation)**:
+**QLORA (Quantized Low-Rank Adaptation )**:
 
 QLORA appears to be an extension of LORA with a focus on question-answering and comprehension tasks. The core idea remains the same, but the emphasis is on improving the model's performance in tasks where understanding questions and providing accurate answers is essential. The steps are similar to LORA but may include specific techniques tailored to question-answering tasks.
 
