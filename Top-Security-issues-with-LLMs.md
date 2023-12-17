@@ -95,9 +95,7 @@ Ans: Certainly, here is an updated response with more specific examples for Prom
    - **Issue:** Weaknesses or vulnerabilities in the LLM supply chain, from development to deployment.
    - **Real-Time Examples:**
      1. **Compromised Development Environments:**
-        -
-
- *Scenario:* Malicious actors infiltrate the development environment and inject vulnerabilities into the LLM's codebase.
+        - *Scenario:* Malicious actors infiltrate the development environment and inject vulnerabilities into the LLM's codebase.
         - *Impact:* Compromises the integrity and security of the LLM, potentially leading to unauthorized access or control.
      2. **Tampered Model Updates:**
         - *Scenario:* Attackers tamper with LLM updates during distribution, introducing backdoors or compromising security.
