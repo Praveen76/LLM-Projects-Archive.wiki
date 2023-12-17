@@ -223,3 +223,67 @@ In the original BERT model and its variants like RoBERTa, DistilBERT, and ALBERT
 
 BERT's encoder-only architecture is in contrast to models like GPT (Generative Pre-trained Transformer), which are decoder-based models designed for autoregressive text generation. BERT's design is particularly well-suited for tasks where understanding contextual information in the input text is important, making it a popular choice for a wide range of NLP applications.
 
+# Q5. List out typical usescases for Encoder only models, and Decoder only models.
+Ans: Encoder-only models and decoder-only models are components of sequence-to-sequence architectures like the Transformer model. Here are typical use cases for each:
+
+### Encoder-Only Models:
+
+1. **Feature Extraction:**
+   - **Use Case:** Extracting features from input sequences for downstream tasks.
+   - **Example:** Extracting sentence embeddings for text classification or clustering.
+
+2. **Sentence Embeddings:**
+   - **Use Case:** Generating fixed-size representations for sentences.
+   - **Example:** Creating sentence embeddings for semantic similarity or search.
+
+3. **Document Embeddings:**
+   - **Use Case:** Generating fixed-size representations for entire documents.
+   - **Example:** Document classification, summarization, or clustering.
+
+4. **Semantic Similarity:**
+   - **Use Case:** Determining similarity between input sequences.
+   - **Example:** Sentence or document similarity tasks.
+
+5. **Image Captioning (preprocessing):**
+   - **Use Case:** Processing images and generating initial representations.
+   - **Example:** Preprocessing images before passing them to a decoder for caption generation.
+
+6. **Speech Recognition (acoustic features):**
+   - **Use Case:** Extracting features from audio signals for further processing.
+   - **Example:** Generating acoustic features for speech recognition systems.
+
+### Decoder-Only Models:
+
+1. **Text Generation:**
+   - **Use Case:** Generating sequences of text based on context or input.
+   - **Example:** Language modeling, story generation, or creative writing.
+
+2. **Machine Translation:**
+   - **Use Case:** Translating sequences from one language to another.
+   - **Example:** English-to-French translation.
+
+3. **Summarization:**
+   - **Use Case:** Creating concise summaries of longer texts.
+   - **Example:** Generating news article summaries.
+
+4. **Image Captioning (generation):**
+   - **Use Case:** Generating textual descriptions for images.
+   - **Example:** Describing the content of images in natural language.
+
+5. **Dialogue Systems (response generation):**
+   - **Use Case:** Generating responses in conversational agents.
+   - **Example:** Chatbots or virtual assistants responding to user inputs.
+
+6. **Code Generation:**
+   - **Use Case:** Generating source code from natural language specifications.
+   - **Example:** Converting a natural language description into a code snippet.
+
+7. **Question Answering (generation):**
+   - **Use Case:** Generating detailed answers to questions.
+   - **Example:** Providing detailed responses in a question-answering system.
+
+8. **Speech Synthesis (text-to-speech):**
+   - **Use Case:** Converting text into spoken language.
+   - **Example:** Generating human-like speech from written text.
+
+These use cases highlight the diverse applications of encoder-only and decoder-only models in various natural language processing (NLP) and machine learning tasks. Depending on the task at hand, a combination of both encoder and decoder may be used in a sequence-to-sequence architecture.
