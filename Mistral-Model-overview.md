@@ -38,7 +38,19 @@ This collaboration between specialists enables the Mistral model to understand a
 
 So, in short, MoEs in the Mistral model are groups of specialized models working together to understand and generate human language in a more nuanced and detailed way.
 
-# Q 1.d)  Can you explain Mixtures of Experts (MoE) used in Mistral model?
+# Q 1.d) How Mistral model is different than other LLMs?
+Ans:  The Mistral model differs from other Language Learning Models (LLMs) primarily in its use of a novel architecture called Mixture of Experts (MoE). While other LLMs rely on fixed architectures, the Mistral model adapts dynamically to the complexity of the input by activating different sets of parameters depending on the content being analyzed.
+
+Here are some ways in which the Mistral model stands out from other LLMs:
+
+1. Scalability: The Mistral model scales gracefully with increasing amounts of compute resources, thanks to its modular design. Other LLMs often struggle to take full advantage of additional hardware resources, leading to diminishing returns.
+2. Efficiency: Because the Mistral model only activates relevant parameters for each input, it requires fewer calculations per sample than conventional LLMs, thereby reducing energy consumption and improving efficiency.
+3. Adaptivity: The Mistral model can adapt to different domains and styles of language automatically, without requiring retraining. This makes it versatile enough to tackle a wide range of NLP tasks.
+4. Nuance: Thanks to its ability to activate different sets of parameters for each input, the Mistral model can capture fine-grained distinctions in language that are missed by other LLMs.
+
+Overall, the Mistral model represents a significant departure from traditional LLMs, offering improved scalability, efficiency, adaptivity, and nuance. Its innovative architecture promises to unlock new possibilities in natural language processing research and beyond.
+
+# Q 1.e)  Can you explain Mixtures of Experts (MoE) used in Mistral model?
 
 Ans:
  Yes, certainly! The Mistral model is a deep generative language model developed by Meta AI Research, formerly known as Facebook AI Research. One key component of the Mistral model is the use of Mixtures of Experts (MoE), specifically sparse Gaussian Mixture Models (SGMM). Here's how MoE is used in the Mistral model:
