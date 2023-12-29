@@ -297,3 +297,15 @@ Ans:  In Transformer-based models, a decoder block is a key component that takes
 4. Residual connections: To preserve information flow throughout the entire network, residual connections are added between each sublayer's input and its corresponding output.
 
 Decoder blocks can have varying depths depending on the specific architecture. For instance, in the original Transformer model, there are six identical decoder blocks. During training, both the encoder and decoder receive the ground truth target sequence, while at inference time, only the source sequence is fed into the encoder, and the decoder predicts one token at a time until it reaches the end-of-sequence symbol.
+
+# Q7. Can you explain Decoder blocks in Transformers based models in context of how decoder process information from encoder blocks?
+Ans:  Certainly! I will provide more details about how decoder blocks in Transformer-based models utilize information from encoder blocks.
+
+The main role of the decoder in a Transformer model is to generate the target sequence conditioned on the input source sequence provided to the encoder. Here's a breakdown of how the decoder processes information from encoder blocks:
+
+1. **Multi-head cross-modal attention**: Before applying the masked multi-head self-attention, the first sublayer in the decoder performs multi-head cross-modal attention, which allows the decoder to attend to all positions in the encoded source sequence from the encoder. By doing this, the decoder learns relationships between the target and source sequences, taking advantage of the semantic meaning captured by the encoder. Cross-modal attention uses the query vectors from the decoder and key-value pairs from the encoder outputs.
+2. **Masked multi-head self-attention**: As mentioned earlier, this layer ensures that the decoder attends only to previous positions within the generated target sequence, preserving the autoregressive nature of the generation process.
+3. **Position-wise feedforward network (FFN)**: Similar to the encoder, the decoder also has an FFN after the self-attention layer, which applies the same transformation to each position in the sequence independently. However, unlike the encoder, the decoder does not include another set of cross-attention layers since it should only consider previously generated tokens when generating new ones.
+4. **Layer normalization & Residual connections**: These techniques help maintain stability and improve learning across the entire network, similar to their roles in the encoder blocks.
+
+During training, both the encoder and decoder receive the full ground truth target sequence so they can be jointly optimized. At inference time, however, only the source sequence is fed into the encoder, and the decoder starts predicting tokens sequentially based on the previously predicted tokens and the source sequence representation obtained from the encoder. With each iteration, the decoder refines its predictions based on accumulated knowledge from the encoder and the previously generated target symbols.
