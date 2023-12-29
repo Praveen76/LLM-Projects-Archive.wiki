@@ -309,3 +309,31 @@ The main role of the decoder in a Transformer model is to generate the target se
 4. **Layer normalization & Residual connections**: These techniques help maintain stability and improve learning across the entire network, similar to their roles in the encoder blocks.
 
 During training, both the encoder and decoder receive the full ground truth target sequence so they can be jointly optimized. At inference time, however, only the source sequence is fed into the encoder, and the decoder starts predicting tokens sequentially based on the previously predicted tokens and the source sequence representation obtained from the encoder. With each iteration, the decoder refines its predictions based on accumulated knowledge from the encoder and the previously generated target symbols.
+
+# Q8. List out "Encoder only", "Decoder Only", and "Encoder and Decoder " models.
+
+Encoder-Only Models:
+
+1. BERT (Bidirectional Encoder Representations from Transformers)
+2. RoBERTa (Robustly Optimized BERT Pretraining Approach)
+3. DistilBERT (Distilled Version of BERT)
+4. ALBERT (A Lite BERT for Self-supervised Learning of Language Representations)
+5. Electra (Efficiently Learning an Encoder that Classifies Token Replacements Accurately)
+
+Decoder-Only Models:
+
+1. GPT (Generative Pretrained Transformer)
+2. GPT-2 (Second Generation of Generative Pretrained Transformer)
+3. GPT-3 (Third Generation of Generative Pretrained Transformer)
+4. Megatron-Turing Natural Language Generation (MT-NLG)
+5. ProphetNet (Prophet Equipped Pretrained Transformer for Multi-modal Future Prediction)
+
+Encoder-Decoder Models:
+
+1. Transformer (Original paper introducing the Transformer architecture)
+2. BART (SequencetoSequence Denoising Autoencoder for Pretraining)
+3. Pegasus (Pretraining with Extracted Gap-sentences for Abstractive Summarization)
+4. T5 (Text-to-Text Transfer Transformer)
+5. Mariana (Multimodal Implicit Alignment Network Architecture)
+
+Note that some models can fit into multiple categories, depending on how they are used. For example, T5 can be used as either an encoder-only or encoder-decoder model. Similarly, BERT can be fine-tuned for generation tasks, effectively turning it into a decoder-only model.
