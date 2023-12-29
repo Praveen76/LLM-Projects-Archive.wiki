@@ -287,3 +287,13 @@ Ans: Encoder-only models and decoder-only models are components of sequence-to-s
    - **Example:** Generating human-like speech from written text.
 
 These use cases highlight the diverse applications of encoder-only and decoder-only models in various natural language processing (NLP) and machine learning tasks. Depending on the task at hand, a combination of both encoder and decoder may be used in a sequence-to-sequence architecture.
+
+# Q6. Explain Decoder blocks in Transformers based models.
+Ans:  In Transformer-based models, a decoder block is a key component that takes the output from the encoder and generates the final prediction or sequence of tokens for a given input. It typically consists of several sublayers stacked together:
+
+1. Multi-head self-attention layer (also known as masked multi-head attention): This layer helps the model to pay attention to different positions within the same sequence by applying multiple attention heads with different weight matrices. A masking mechanism is used to prevent the decoder from attending to future positions, ensuring an auto-regressive property during generation.
+2. Position-wise feedforward network (FFN): After processing the attended context through self-attention, each position goes through a fully connected feedforward neural network consisting of two linear layers separated by a ReLU activation function. The FFN applies the same transformation independently to every position in the sequence.
+3. Layer normalization: Each sublayer's output is normalized using Layer Normalization before being passed on to the next sublayer. This helps stabilize training and improves generalization.
+4. Residual connections: To preserve information flow throughout the entire network, residual connections are added between each sublayer's input and its corresponding output.
+
+Decoder blocks can have varying depths depending on the specific architecture. For instance, in the original Transformer model, there are six identical decoder blocks. During training, both the encoder and decoder receive the ground truth target sequence, while at inference time, only the source sequence is fed into the encoder, and the decoder predicts one token at a time until it reaches the end-of-sequence symbol.
