@@ -66,8 +66,6 @@ Here are some considerations to help you determine an appropriate `chunk_size`:
    - Experiment with different values for `chunk_size` and observe the impact on model performance and training efficiency. It might be beneficial to perform a hyperparameter search to find the optimal value.
 
 # Q2.1: What are the different chunking strategies available and why do we need them?
-As a starting point, you can try using default or commonly used values and then adjust based on your observations and requirements. There is no one-size-fits-all answer, and the optimal `chunk_size` may vary depending on the specific characteristics of your data and the LLM architecture you are using.
-
 When working with **Large Language Models (LLMs)**, choosing the right **chunk size** is essential for efficient and accurate processing. Let's delve into this topic:
 
 1. **What Is Chunking?**
@@ -94,12 +92,12 @@ When working with **Large Language Models (LLMs)**, choosing the right **chunk s
 
 Remember, chunking is both an art and a science. Finding the right balance ensures optimal LLM performance in your specific context. 🧩🔍
 
-Source: Conversation with Bing, 7/2/2024
-([1](https://www.pinecone.io/learn/chunking-strategies/)) Chunking Strategies for LLM Applications | Pinecone. https://www.pinecone.io/learn/chunking-strategies/.
-([2](https://arize.com/blog-course/evaluation-of-llm-rag-chunking-strategy/)) Benchmarking Evaluation of LLM Retrieval Augmented Generation. https://arize.com/blog-course/evaluation-of-llm-rag-chunking-strategy/.
-([3](https://vectify.ai/blog/LargeDocumentSummarization)) Optimal Chunk-Size for Large Document Summarization. https://vectify.ai/blog/LargeDocumentSummarization.
-(4) Bring Your Own Data to LLMs Using LangChain & LlamaIndex. https://medium.com/@zekaouinoureddine/bring-your-own-data-to-llms-using-langchain-llamaindex-3ddbac8cc9eb.
-(5) LLM in a flash Efficient Large Language Model Inference with Limited Memory. https://arxiv.org/pdf/2312.11514.pdf.
+Below are a few important resources to get more details on same-
+* [Chunking Strategies for LLM Applications](https://www.pinecone.io/learn/chunking-strategies)
+* [Benchmarking Evaluation of LLM Retrieval Augmented Generation](https://arize.com/blog-course/evaluation-of-llm-rag-chunking-strategy)
+* [Optimal Chunk-Size for Large Document Summarization](https://vectify.ai/blog/LargeDocumentSummarization)
+
+
 # Q3: How do you pretrain BERT Model from scratch?
 Ans: Pretraining a BERT (Bidirectional Encoder Representations from Transformers) model from scratch is a resource-intensive task that typically requires substantial computational power and large-scale datasets. The pretrained models that are commonly used in practice, like those provided by the original BERT authors or through Hugging Face's Transformers library, are trained on massive corpora and fine-tuned for specific downstream tasks.
 
