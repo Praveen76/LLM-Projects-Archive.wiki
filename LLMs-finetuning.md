@@ -101,7 +101,20 @@ Training a BERT model from scratch involves several steps:
 
 It's important to note that training a BERT model from scratch requires significant computational resources, expertise in deep learning, and access to large-scale datasets. Most practitioners opt to use pretrained BERT models available in popular libraries like Hugging Face's Transformers and fine-tune them on specific tasks, as training such models from scratch is often impractical for individual or small-scale projects.
 
+# Q4: What's the difference between Prompt Engineering and Prompt Tuning?
+Ans: Prompt engineering and prompt tuning are two concepts associated with the use of prompt-based methods in natural language processing (NLP) and language models. These methods involve providing a specific instruction or prompt to guide the model's generation of text. Here's a brief explanation of each:
 
+1. **Prompt Engineering:**
+   - **Definition:** Prompt engineering involves designing or crafting a specific prompt that instructs the language model on how to generate the desired output.
+   - **Process:** It focuses on tailoring the input prompt to guide the model's behavior in a way that aligns with the desired task or context.
+   - **Example:** In a language model designed for sentiment analysis, prompt engineering might involve constructing a prompt like "Given the following text, analyze and provide the sentiment: [input text]."
+
+2. **Prompt Tuning:**
+   - **Definition:** Prompt tuning involves fine-tuning a pre-trained language model using examples of prompt-response pairs, adjusting the model's parameters to better align with the desired behavior.
+   - **Process:** It fine-tunes the model using specific examples of prompts and the corresponding desired responses, adapting the model to the task at hand.
+   - **Example:** For a language model designed to answer questions about a particular topic, prompt tuning might involve fine-tuning the model with examples of questions and their correct answers.
+
+In summary, prompt engineering focuses on designing the initial prompt to elicit the desired behavior from the language model, while prompt tuning involves adjusting the model's parameters based on specific examples to improve its performance on a particular task. Both approaches are part of the broader field of using prompts to leverage the capabilities of language models for various applications, including text generation, summarization, question answering, and more.
 
 
 
