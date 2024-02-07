@@ -299,9 +299,7 @@ Ans:  In Transformer-based models, a decoder block is a key component that takes
 Decoder blocks can have varying depths depending on the specific architecture. For instance, in the original Transformer model, there are six identical decoder blocks. During training, both the encoder and decoder receive the ground truth target sequence, while at inference time, only the source sequence is fed into the encoder, and the decoder predicts one token at a time until it reaches the end-of-sequence symbol.
 
 # Q7. Can you explain Decoder blocks in Transformers based models in context of how decoder process information from encoder blocks?
-Ans:  Certainly! I will provide more details about how decoder blocks in Transformer-based models utilize information from encoder blocks.
-
-The main role of the decoder in a Transformer model is to generate the target sequence conditioned on the input source sequence provided to the encoder. Here's a breakdown of how the decoder processes information from encoder blocks:
+Ans:  The main role of the decoder in a Transformer model is to generate the target sequence conditioned on the input source sequence provided to the encoder. Here's a breakdown of how the decoder processes information from encoder blocks:
 
 1. **Multi-head cross-modal attention**: Before applying the masked multi-head self-attention, the first sublayer in the decoder performs multi-head cross-modal attention, which allows the decoder to attend to all positions in the encoded source sequence from the encoder. By doing this, the decoder learns relationships between the target and source sequences, taking advantage of the semantic meaning captured by the encoder. Cross-modal attention uses the query vectors from the decoder and key-value pairs from the encoder outputs.
 2. **Masked multi-head self-attention**: As mentioned earlier, this layer ensures that the decoder attends only to previous positions within the generated target sequence, preserving the autoregressive nature of the generation process.
