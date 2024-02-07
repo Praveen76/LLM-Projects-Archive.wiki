@@ -4,6 +4,8 @@ Ans:
 
 **QLoRA** (Quantized Low-Rank Adaptation) is an extension of LoRA that further reduces the memory requirements of fine-tuning LLMs. QLoRA first quantizes the LLM to 4-bit to reduce its size and then performs LoRA training in 32-bit precision for effectiveness. Weights temporarily revert to 32-bit. Weights are quantized and de-quantized in a stepwise manner to manage GPU memory. QLoRA enables efficient fine-tuning of giant LLMs on typical GPUs.
 
+Interesting resources:
+You can read the following [article](https://www.datacamp.com/tutorial/mastering-low-rank-adaptation-lora-enhancing-large-language-models-for-efficient-adaptation) to ger more details on same.
 
 # Q2. Why do we use LoRA, and QLoRa for LLMs?
 Ans: [LoRA and QLoRA are two widely used techniques for training custom Large Language Models (LLMs) that are parameter-efficient and memory-efficient ](https://lightning.ai/pages/community/lora-insights/). LoRA stands for Low Rank Adapters, which is a fine-tuning technique that helps in training LLMs with fewer parameters. QLoRA, on the other hand, is a memory-efficient version of LoRA that quantizes the LLM weights to 4-bits, reducing the model's memory footprint by 8x. QLoRA then finetunes the quantized LLM using LoRA, which enables the refined model to preserve the majority of the accuracy of the original LLM while being significantly smaller and quicker.
