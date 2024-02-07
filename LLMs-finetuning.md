@@ -116,5 +116,39 @@ Ans: Prompt engineering and prompt tuning are two concepts associated with the u
 
 In summary, prompt engineering focuses on designing the initial prompt to elicit the desired behavior from the language model, while prompt tuning involves adjusting the model's parameters based on specific examples to improve its performance on a particular task. Both approaches are part of the broader field of using prompts to leverage the capabilities of language models for various applications, including text generation, summarization, question answering, and more.
 
+# Q 4: Different types of Indexes in Vector DB?
+Ans: In a Vector Database (Vector DB), indexes play a crucial role in facilitating efficient and fast retrieval of vector-based data. Vector databases are designed to handle high-dimensional, vector-like data, commonly used in applications such as machine learning, computer vision, and similarity search. Here are some common types of indexes used in Vector Databases:
+
+1. **Inverted Index:**
+   - Similar to text search engines, an inverted index maps terms to the vectors that contain them. This allows for quick lookup of vectors containing specific features or attributes.
+
+2. **k-d Tree (k-dimensional Tree):**
+   - A space-partitioning data structure that organizes points in a k-dimensional space. It is useful for nearest neighbor search and range queries.
+
+3. **Ball Tree:**
+   - Another space-partitioning tree structure that organizes points into a series of bounding hyperspheres (balls). It is efficient for nearest neighbor searches in high-dimensional spaces.
+
+4. **LSH (Locality-Sensitive Hashing):**
+   - Hashing technique that hashes similar vectors to the same buckets with high probability. It is useful for approximate nearest neighbor search, allowing for trade-offs between accuracy and computation.
+
+5. **VP-Tree (Vantage Point Tree):**
+   - A tree structure that recursively partitions the data based on its distance to a vantage point. It is useful for nearest neighbor search.
+
+6. **Graph-based Indexing:**
+   - Represents vectors as nodes in a graph, with edges indicating similarity. Graph-based indexing is useful for exploring relationships and finding similar vectors through graph traversal.
+
+7. **Product Quantization:**
+   - Divides vectors into non-overlapping subvectors and quantizes each subvector independently. It is used for compressing and indexing high-dimensional vectors.
+
+8. **Spatial Hashing:**
+   - Maps vectors to discrete grid cells or buckets in a spatial grid. It is suitable for similarity search and range queries.
+
+9. **PCA-Tree (Principal Component Analysis Tree):**
+   - Uses PCA to reduce the dimensionality of vectors and constructs a tree structure for efficient indexing in the reduced space.
+
+10. **Bloom Filter:**
+    - A probabilistic data structure that tests whether a vector is a member of a set or not. It is useful for speeding up search operations by quickly eliminating vectors that are not in the set.
+
+The choice of index depends on the specific requirements of the application, the dimensionality of the data, and the types of queries to be performed. In some cases, a combination of multiple indexes may be used to achieve the desired performance.
 
 
