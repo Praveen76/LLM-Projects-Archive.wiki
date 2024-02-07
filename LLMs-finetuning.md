@@ -65,6 +65,7 @@ Here are some considerations to help you determine an appropriate `chunk_size`:
 7. **Experimentation:**
    - Experiment with different values for `chunk_size` and observe the impact on model performance and training efficiency. It might be beneficial to perform a hyperparameter search to find the optimal value.
 
+# Q2.1: What are the different chunking strategies available and why do we need them?
 As a starting point, you can try using default or commonly used values and then adjust based on your observations and requirements. There is no one-size-fits-all answer, and the optimal `chunk_size` may vary depending on the specific characteristics of your data and the LLM architecture you are using.
 
 When working with **Large Language Models (LLMs)**, choosing the right **chunk size** is essential for efficient and accurate processing. Let's delve into this topic:
