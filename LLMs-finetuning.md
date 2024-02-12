@@ -31,7 +31,7 @@ Ans: Fine-tuning large language models (LLMs) is crucial for adapting them to sp
 Remember that the choice of fine-tuning method depends on your specific use case, available resources, and desired performance. Experimentation and understanding the trade-offs are essential for successful fine-tuning! 🚀
 
 Additional Resources:
-1. [An Introduction to Large Language Models: Prompt Engineering and P-Tuning(https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/)
+1. [An Introduction to Large Language Models: Prompt Engineering and P-Tuning](https://developer.nvidia.com/blog/an-introduction-to-large-language-models-prompt-engineering-and-p-tuning/)
 2. [Understanding LLAMA Adapters](https://lightning.ai/pages/community/article/understanding-llama-adapters/)
 3. [Fine-Tuning Large Language Models (LLMs)](https://towardsdatascience.com/fine-tuning-large-language-models-llms-23473d763b91)
 4. [Parameter-Efficient Fine-Tuning](https://www.leewayhertz.com/parameter-efficient-fine-tuning/)
