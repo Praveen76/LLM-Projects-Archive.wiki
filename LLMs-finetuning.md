@@ -36,7 +36,36 @@ Additional Resources:
 3. [Fine-Tuning Large Language Models (LLMs)](https://towardsdatascience.com/fine-tuning-large-language-models-llms-23473d763b91)
 4. [Parameter-Efficient Fine-Tuning](https://www.leewayhertz.com/parameter-efficient-fine-tuning/)
 
-# Q1: How to improve the accuracy of LLMs?
+# Q1.2: How prefix tuning is different than Few shot learning?
+Ans: Prefix tuning and few-shot learning are both techniques used to adapt pre-trained language models to specific tasks, but they differ in their approaches.
+
+1. **Prefix Tuning:**
+   - **Definition:** Prefix tuning involves fine-tuning a pre-trained model by adding a task-specific prefix to input sequences during training.
+   - **How it Works:** The task-specific prefix is concatenated to the input text, effectively guiding the model to perform a specific task. This approach is effective for tasks with a consistent format or structure.
+   - **Example:** If you want to perform sentiment analysis, you might use a prefix like "classify sentiment:" followed by the input text.
+
+2. **Few-Shot Learning:**
+   - **Definition:** Few-shot learning involves training a model on a small number of examples (few shots) of a particular task to adapt it to that task.
+   - **How it Works:** The model is trained to perform a task with the help of a few examples (input-output pairs or prompts) that provide explicit instructions for the task. The model generalizes from these examples to perform similar tasks during inference.
+   - **Example:** For text classification, you might provide a few examples like "Positive: I love this product" and "Negative: This product is disappointing" during training.
+
+**Key Differences:**
+   - **Input Modification:**
+      - In prefix tuning, the task-specific information is added as a prefix to the input sequence.
+      - In few-shot learning, the task information is often provided in the form of explicit examples or prompts, which may or may not be part of the input sequence.
+
+   - **Flexibility:**
+      - Prefix tuning assumes a consistent task format where the task information can be added as a prefix.
+      - Few-shot learning is more flexible and can handle tasks with varying structures, as it relies on example-based instructions.
+
+   - **Training Data:**
+      - Prefix tuning typically requires a dataset with labeled examples for the target task.
+      - Few-shot learning can adapt to tasks with a small number of examples, making it suitable for scenarios where labeled data is limited.
+
+Both techniques aim to leverage pre-trained models for specific tasks, but the choice between them depends on the nature of the task, the availability of labeled data, and the desired level of flexibility in task specification.
+
+
+# Q1.3: How to improve the accuracy of LLMs?
 Ans: Improving the accuracy of Large Language Models (LLMs) involves a combination of fine-tuning strategies, data preprocessing, model architecture choices, and careful evaluation. Here are several techniques to enhance the accuracy of LLMs:
 
 1. **Fine-Tuning:**
