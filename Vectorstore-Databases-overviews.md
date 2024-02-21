@@ -9,7 +9,7 @@ Ans:
 3. Lesser resource utilization
 
 **3. Milvus/Zilliz:**
-1. Supports large streaming data. Hence, Qdrant/ WEaviate would be cheaper and faster for static or small data.
+1. Supports large streaming data. Hence, Qdrant/ Weaviate would be cheaper and faster for static or small data.
 
 Hosting options: Serverless/embedded, self-hosted(client-server), and a cloud-native distributed SaaS Solution.
 
@@ -19,9 +19,9 @@ Hosting options: Serverless/embedded, self-hosted(client-server), and a cloud-na
 
 
 **5. Vespa:**
-1. Its application is mostly built in Java, while the backend and the indexing layer are built in C++. Hence, harder to maintain over time - less developer-friendly. Most of DBs nowadays are written only in one lang such as Ruse/GoLang, etc.
+1. Its application is mostly built in Java, while the backend and the indexing layer are built in C++. Hence, harder to maintain over time - less developer-friendly. Most DBs nowadays are written only in one language such as Rust/GoLang, etc.
 
-Basically, you can compare different vector DB for your use-case on following parameters-
+You can compare different vector DB for your use-case on the following parameters-
 
 1. Hosting options
 2. Indexing methods.
@@ -29,7 +29,7 @@ Basically, you can compare different vector DB for your use-case on following pa
 4. Scalability
 5. Resource utilization.
 
-# Q2: Please share comparison of different vector Databases based on above suggested parameters.
+# Q2: Please share a comparison of different vector Databases based on the above suggested parameters.
 Ans: Let's compare the vector databases **Chroma**, **Milvus**, **Weaviate**, and **FAISS** based on the specified parameters for data science projects:
 
 1. **Chroma**:
