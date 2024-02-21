@@ -64,8 +64,6 @@ Choosing the best vector database depends on your specific project requirements.
 
 Additional resources to follow:
 
-Sure, here are the links converted into right titles with hyperlinks:
-
 1. [Top vector Databases](https://www.analyticsvidhya.com/blog/2023/12/top-vector-databases/)
 2. [Top 15 Vector Databases for Data Science in 2024 - Analytics Vidhya](https://www.analyticsvidhya.com/blog/2023/12/top-vector-databases/)
 3. [An Honest Comparison of Open Source Vector Databases](https://www.kdnuggets.com/an-honest-comparison-of-open-source-vector-databases)
