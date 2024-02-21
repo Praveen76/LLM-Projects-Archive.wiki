@@ -20,7 +20,7 @@ Ans:  Sure, here's a simplified explanation of how MoEs work in the Mistral mode
 
 1. Input Representation: Convert words in a sentence into numerical vectors using word embeddings.
 2. Gating Network: Determine which expert models will process each input vector based on some rules encoded in the gating network.
-3. Expert Models: Pass the input vectors through many specialized expert models to extract meaningful information.
+3. Expert Models: Pass the input vectors through many specialized expert models to extract meaningful information. These expert models focus on different parts and aspects of the input.
 4. Output Fusion: Combine the results from the expert models into a coherent output using the weights provided by the gating network.
 5. Autoregressive Decoding: Generate new sentences based on the output by sampling from a learned distribution over possible tokens.
 
