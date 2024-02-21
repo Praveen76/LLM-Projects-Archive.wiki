@@ -4,7 +4,7 @@ Ans:
 1. Extreme scalability(hundreds of billions of vectors). Hence, suitable for large orgs.
 
 **2. Qdrant:**
-1. Uses Ruse programming langugae under the hood.
+1. Uses Rust programming langugae under the hood.
 2. Hybrid search not yet available- will come soon.
 3. Lesser resource utilization
 
