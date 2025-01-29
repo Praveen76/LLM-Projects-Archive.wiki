@@ -12,29 +12,34 @@ A neural network layer typically applies a weight matrix \( W \) to an input \( 
 h = W x
 \]
 
-where \( W \) is a **large** matrix of shape \( d_{\text{out}} \times d_{\text{in}} \).
+where \( W \) is a **large** matrix of shape $\( d_{\text{out}} \times d_{\text{in}} \)$.
 
 ### LoRA Decomposition
 Instead of updating \( W \) directly, LoRA **adds a learnable low-rank decomposition**:
 
-\[
+$$
+\
 \Delta W = A B
-\]
+\
+$$
+
 
 where:
-- \( A \in \mathbb{R}^{d_{\text{out}} \times r} \) and
-- \( B \in \mathbb{R}^{r \times d_{\text{in}}} \).
+- $\( A \in \mathbb{R}^{d_{\text{out}} \times r} \)$ and
+- $\( B \in \mathbb{R}^{r \times d_{\text{in}}} \)$ .
 
 Here, \( r \) is **a much smaller rank** (e.g., 8 or 16), meaning the number of trainable parameters is **significantly reduced**.
 
 Now, the modified layer computes:
 
-\[
+$$
+\
 h = (W + \Delta W) x = (W + A B) x
-\]
+\
+$$
 
 - \( W \) is **frozen** (not updated).
-- \( A \) and \( B \) are the **only trainable parameters**, and since \( r \) is much smaller than \( d_{\text{out}} \) or \( d_{\text{in}} \), the total number of trainable parameters is greatly reduced.
+- \( A \) and \( B \) are the **only trainable parameters**, and since \( r \) is much smaller than $\( d_{\text{out}} \)$ or $\( d_{\text{in}} \)$, the total number of trainable parameters is greatly reduced.
 
 
 # Q1.1: What are the different ways to fine-tune an LLM?
