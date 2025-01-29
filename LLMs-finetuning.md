@@ -1,36 +1,40 @@
 # Q1: Explain LoRA .
 Answer:
 
-<html>
-<body>
-<!--StartFragment--><html><head></head><body><h3><strong>LoRA (Low-Rank Adaptation) Method</strong></h3>
-<p>LoRA (Low-Rank Adaptation) is an efficient fine-tuning technique designed to <strong>adapt large-scale pre-trained models</strong> (like transformers) <strong>with fewer trainable parameters</strong>, reducing memory and computational requirements.</p>
-<hr>
-<h2><strong>1. Why LoRA?</strong></h2>
-<p>Fine-tuning large models, such as GPT-3, BERT, or LLaMA, typically requires updating <strong>billions of parameters</strong>, which is computationally expensive and memory-intensive. LoRA provides an alternative where <strong>only a small set of trainable parameters is introduced</strong>, keeping the original model frozen and reducing storage and computation.</p>
-<hr>
-<h2><strong>2. How Does LoRA Work?</strong></h2>
-<p>LoRA modifies only <strong>specific layers</strong> of a neural network instead of updating all parameters. It <strong>injects trainable low-rank matrices</strong> into the transformer’s weight matrices.</p>
-<h3><strong>Mathematical Explanation</strong></h3>
-<p>A neural network layer typically applies a weight matrix <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> to an input <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>x</mi></mrow><annotation encoding="application/x-tex">x</annotation></semantics></math></span>:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mi>W</mi><mi>x</mi></mrow><annotation encoding="application/x-tex">h = W x</annotation></semantics></math></span>
-<p>where <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> is a <strong>large</strong> matrix of shape <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mtext>out</mtext></msub><mo>×</mo><msub><mi>d</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">d_{\text{out}} \times d_{\text{in}}</annotation></semantics></math></span>.</p>
-<h3><strong>LoRA Decomposition</strong></h3>
-<p>Instead of updating <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> directly, LoRA <strong>adds a learnable low-rank decomposition</strong>:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi mathvariant="normal">Δ</mi><mi>W</mi><mo>=</mo><mi>A</mi><mi>B</mi></mrow><annotation encoding="application/x-tex">\Delta W = A B</annotation></semantics></math></span>
-<p>where:</p>
-<ul>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><msub><mi>d</mi><mtext>out</mtext></msub><mo>×</mo><mi>r</mi></mrow></msup></mrow><annotation encoding="application/x-tex">A \in \mathbb{R}^{d_{\text{out}} \times r}</annotation></semantics></math></span> and</li>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi><mo>∈</mo><msup><mi mathvariant="double-struck">R</mi><mrow><mi>r</mi><mo>×</mo><msub><mi>d</mi><mtext>in</mtext></msub></mrow></msup></mrow><annotation encoding="application/x-tex">B \in \mathbb{R}^{r \times d_{\text{in}}}</annotation></semantics></math></span>.</li>
-</ul>
-<p>Here, <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> is <strong>a much smaller rank</strong> (e.g., 8 or 16), meaning the number of trainable parameters is <strong>significantly reduced</strong>.</p>
-<p>Now, the modified layer computes:</p>
-<span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML" display="block"><semantics><mrow><mi>h</mi><mo>=</mo><mo stretchy="false">(</mo><mi>W</mi><mo>+</mo><mi mathvariant="normal">Δ</mi><mi>W</mi><mo stretchy="false">)</mo><mi>x</mi><mo>=</mo><mo stretchy="false">(</mo><mi>W</mi><mo>+</mo><mi>A</mi><mi>B</mi><mo stretchy="false">)</mo><mi>x</mi></mrow><annotation encoding="application/x-tex">h = (W + \Delta W) x = (W + A B) x</annotation></semantics></math></span>
-<ul>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>W</mi></mrow><annotation encoding="application/x-tex">W</annotation></semantics></math></span> is <strong>frozen</strong> (not updated).</li>
-<li><span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>A</mi></mrow><annotation encoding="application/x-tex">A</annotation></semantics></math></span> and <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>B</mi></mrow><annotation encoding="application/x-tex">B</annotation></semantics></math></span> are the <strong>only trainable parameters</strong>, and since <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mi>r</mi></mrow><annotation encoding="application/x-tex">r</annotation></semantics></math></span> is much smaller than <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mtext>out</mtext></msub></mrow><annotation encoding="application/x-tex">d_{\text{out}}</annotation></semantics></math></span> or <span class="katex"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>d</mi><mtext>in</mtext></msub></mrow><annotation encoding="application/x-tex">d_{\text{in}}</annotation></semantics></math></span>, the total number of trainable parameters is greatly reduced.</li>
-</ul>
-<hr>
+## How Does LoRA Work?
+
+LoRA modifies only **specific layers** of a neural network instead of updating all parameters. It **injects trainable low-rank matrices** into the transformer's weight matrices.
+
+### Mathematical Explanation
+A neural network layer typically applies a weight matrix \( W \) to an input \( x \):
+
+\[
+h = W x
+\]
+
+where \( W \) is a **large** matrix of shape \( d_{\text{out}} \times d_{\text{in}} \).
+
+### LoRA Decomposition
+Instead of updating \( W \) directly, LoRA **adds a learnable low-rank decomposition**:
+
+\[
+\Delta W = A B
+\]
+
+where:
+- \( A \in \mathbb{R}^{d_{\text{out}} \times r} \) and
+- \( B \in \mathbb{R}^{r \times d_{\text{in}}} \).
+
+Here, \( r \) is **a much smaller rank** (e.g., 8 or 16), meaning the number of trainable parameters is **significantly reduced**.
+
+Now, the modified layer computes:
+
+\[
+h = (W + \Delta W) x = (W + A B) x
+\]
+
+- \( W \) is **frozen** (not updated).
+- \( A \) and \( B \) are the **only trainable parameters**, and since \( r \) is much smaller than \( d_{\text{out}} \) or \( d_{\text{in}} \), the total number of trainable parameters is greatly reduced.
 
 
 # Q1.1: What are the different ways to fine-tune an LLM?
