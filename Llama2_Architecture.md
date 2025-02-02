@@ -20,7 +20,7 @@ Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize tr
 # Q2: How Generative Models can produce different outputs on each run?
 Answer:
 
-**Deep neural networks** can be viewed as mathematical functions where inputs and parameters determine a single, consistent output. This implies that for a fixed input, the output will always remain the same. However, generative models often produce different outputs on each run—something made possible by **samplers**. This write-up explores the role of samplers in Large Language Models (LLMs) and how they enable creative, diverse text generation.
+**Deep neural networks** can be viewed as mathematical functions where inputs and parameters determine a single, consistent output. This implies that for a fixed input, the output will always remain the same. However, generative models often produce different outputs on each run—something made possible by **samplers**. 
 
 ## Samplers in LLMs
 
@@ -33,7 +33,7 @@ Samplers add variability to LLM outputs. We’ll discuss how **greedy selection*
 
 Image Credit: [Medium Post](https://medium.com/@utsavtiwari9936/introduction-to-llama2-part-2-samplers-bd1e637ca4b9)
 
-A model’s final linear layer (LM Head) produces *logits*, whose dimension equals the vocabulary size. Each logit represents the relative likelihood of a token. Under greedy selection, we typically apply a softmax to these logits, then pick the highest-probability token using an `argmax` operation. This process will always select the same token for a given input, resulting in **identical outputs** each time. Even without softmax, the token with the largest logit is invariably chosen, so **greedy decoding** is deterministic.
+A model’s final linear layer (LM Head) produces *logits*, whose dimension equals the vocabulary size( number of tokens in language dictionary). Each logit represents the relative likelihood of each token in vocab  to be the next token ( in Next token prediction task). Under greedy selection, we typically apply a softmax to these logits, then pick the highest-probability token using an `argmax` operation. This process will always select the same token for a given input, resulting in **identical outputs** each time. Even without softmax, the token with the largest logit is invariably chosen, so **greedy decoding** is deterministic.
 
 ### Sampler
 
@@ -55,10 +55,13 @@ Scaled-Logits = Logits / Temperature
 #### TopK
 With **TopK**, we sort logits in descending order and keep only the top K, ignoring the rest. For instance, if `K=5`, only the five highest-probability tokens remain. This filters out less likely tokens while still leaving multiple possibilities for the model to choose from.
 
+
+
 ![Probability bar graph of logits post top K](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/images/ProbabilityBarGraph.png)
 
 Image Credit: [Medium Post](https://medium.com/@utsavtiwari9936/introduction-to-llama2-part-2-samplers-bd1e637ca4b9)
 
+For example, if K=5 then a possible list of {index, prob.} pair can be [{0,0.15}, {2,0.2}, {3,0.15}, {4,0.1}, {6,0.1}]
 
 #### TopP
 Also known as *nucleus sampling*, **TopP** considers tokens in descending order of probability, accumulating their probabilities until reaching a threshold `P`. Only tokens within that cumulative probability mass are retained. For example, if `P=0.5`, the sampler will include tokens until their combined probability sums to 0.5, discarding any that would exceed this total.
@@ -67,6 +70,9 @@ Also known as *nucleus sampling*, **TopP** considers tokens in descending order 
 
 Image Credit: [Medium Post](https://medium.com/@utsavtiwari9936/introduction-to-llama2-part-2-samplers-bd1e637ca4b9)
 
+For example, if we assume for the above example given P=0.5, then the TopP filter will only pass the leading three indexes which are [ {2,0.2}, {0,0.15}, {3,0.15}], since the sum of all three probabilities:
+
+0.2 + 0.15 + 0.15 = 0.5, which is ≤P(0.5)
 #### RandomPick
 Finally, **RandomPick** chooses the next token randomly from the set that passed through TopP (and TopK, if applied). This can be a uniform random draw or weighted according to each token’s probability distribution.
 
