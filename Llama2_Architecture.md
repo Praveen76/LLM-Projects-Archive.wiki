@@ -7,7 +7,11 @@ Llama 2 is built upon the transformer architecture, a milestone in NLP that su
 
 Image Credit: [Umar Jamil](https://www.youtube.com/watch?v=Mn_9W1nCFLo&t=3451s)
 
+### Root Mean Square Layer Normalization (RMSNorm)
+Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize training and improve convergence rates. Whereas traditional layer normalization calculates mean and variance—which can be computationally demanding—RMSNorm normalizes inputs using their root mean square values, providing implicit learning rate adaption. This optimization helps the model train more efficiently while upholding solid performance across diverse NLP tasks.
 
+### Grouped Query Attention (GQA)
+A key innovation in Llama 2 is Grouped Query Attention (GQA). Traditional attention methods evaluate attention scores between every query and key/token, which can become computationally heavy as sequence length increases. GQA addresses this by grouping queries, thereby cutting down on the number of required calculations while preserving accuracy. This approach significantly lowers memory usage and accelerates processing, making Llama 2 well-suited for tasks dealing with long contexts—such as text summarization or extensive document generation. By refining how attention is computed, GQA achieves a balance between speed and performance.
 
 ### **Rotary Position Embedding (RoPE)**
 
@@ -60,17 +64,19 @@ This mechanism ensures that words that are closer together in a sentence exhibit
 ### ⚠️ **Trade-off:**  
 While KV caching improves computational efficiency, it requires **additional GPU or CPU memory** to store the cached Key and Value states. This memory overhead is the primary trade-off for faster inference.
 
-### Grouped Query Attention (GQA)
-A key innovation in Llama 2 is Grouped Query Attention (GQA). Traditional attention methods evaluate attention scores between every query and key/token, which can become computationally heavy as sequence length increases. GQA addresses this by grouping queries, thereby cutting down on the number of required calculations while preserving accuracy. This approach significantly lowers memory usage and accelerates processing, making Llama 2 well-suited for tasks dealing with long contexts—such as text summarization or extensive document generation. By refining how attention is computed, GQA achieves a balance between speed and performance.
-
-
-### Root Mean Square Layer Normalization (RMSNorm)
-Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize training and improve convergence rates. Whereas traditional layer normalization calculates mean and variance—which can be computationally demanding—RMSNorm normalizes inputs using their root mean square values, providing implicit learning rate adaption. This optimization helps the model train more efficiently while upholding solid performance across diverse NLP tasks.
 
 
 ### **SwiGLU Activation Function**
 
 **SwiGLU** (Swish-Gated Linear Unit) is an advanced activation function used in LLaMA 2 models to enhance the performance of the **feed-forward network (FFN)** layers within the Transformer architecture.
+
+```python
+def sigmoid(x, beta=1):
+    return 1 / (1 + torch.exp(-x * beta))
+
+def swiglu(x, beta=1):
+    return x * sigmoid(x, beta)
+```
 
 ![SwiGLU](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/images/SwiGLU.png)
 
