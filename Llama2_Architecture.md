@@ -1,4 +1,4 @@
-**Q1: Explain Llama2 Architecture.**
+# Q1: Explain Llama2 Architecture.
 
 ### Transformer Framework
 Llama 2 is built upon the transformer architecture, a milestone in NLP that supports parallelized data processing. Rather than handling text strictly in a sequential fashion, transformers employ self-attention to capture global relationships across an entire sequence simultaneously. This parallelism speeds up both training and inference, making the framework ideal for large-scale tasks. Llama 2 adopts this proven design while incorporating new optimizations to boost efficiency and scalability.
@@ -17,7 +17,7 @@ To understand the order of tokens within a sequence, Llama 2 uses Rotary Posit
 Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize training and improve convergence rates. Whereas traditional layer normalization calculates mean and variance—which can be computationally demanding—RMSNorm normalizes inputs using their root mean square values. This optimization helps the model train more efficiently while upholding solid performance across diverse NLP tasks.
 
 
-**Q2: How Generative Models can produce different outputs on each run?**
+# Q2: How Generative Models can produce different outputs on each run?
 Answer:
 
 **Deep neural networks** can be viewed as mathematical functions where inputs and parameters determine a single, consistent output. This implies that for a fixed input, the output will always remain the same. However, generative models often produce different outputs on each run—something made possible by **samplers**. This write-up explores the role of samplers in Large Language Models (LLMs) and how they enable creative, diverse text generation.
