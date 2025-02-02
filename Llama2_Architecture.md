@@ -7,6 +7,32 @@ Llama 2 is built upon the transformer architecture, a milestone in NLP that su
 
 Image Credit: [Umar Jamil](https://www.youtube.com/watch?v=Mn_9W1nCFLo&t=3451s)
 
+
+# **Positional Embedding in Llama 2**
+
+In Transformer models, **positional embeddings** are essential for providing the model with information about the order of words in a sentence. This helps the model understand how the meaning of a word is influenced by its position relative to other words. Llama 2 introduces a novel approach called **Rotary Position Embedding (RoPE)**, which represents positional information in the **angular domain** rather than assigning fixed positional weights.
+
+
+### **Rotary Position Embedding (RoPE)**
+
+RoPE encodes positional information by **rotating the hidden-state embeddings** at specific angles, where the rotation angle is proportional to the word’s position in the sequence. Instead of directly adding positional values, RoPE applies a transformation that introduces angular shifts within the embedding space.
+
+![Figure 3: Visualization of Rotary Position Embedding](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/images/Rotary%20Position%20Embedding.png)
+
+
+The **relationship between two embeddings** is governed by the cosine of the angular difference between them:
+
+```math
+\text{Correlation} \propto \cos(\theta_2 - \theta_1)
+```
+
+Where:
+- $\( \theta_1 \)$ and $\( \theta_2 \)$ represent the rotation angles corresponding to the positions of two different words.
+- The **smaller the difference** between $\( \theta_1 \)$ and $\( \theta_2 \)$, the **stronger the correlation** between the words.
+
+This mechanism ensures that words that are closer together in a sentence exhibit higher similarity, effectively capturing **relative positional relationships**. RoPE’s angular representation makes it especially effective in handling long sequences while maintaining contextual coherence.
+
+
 ### Grouped Query Attention (GQA)
 A key innovation in Llama 2 is Grouped Query Attention (GQA). Traditional attention methods evaluate attention scores between every query and token, which can become computationally heavy as sequence length increases. GQA addresses this by grouping queries, thereby cutting down on the number of required calculations while preserving accuracy. This approach significantly lowers memory usage and accelerates processing, making Llama 2 well-suited for tasks dealing with long contexts—such as text summarization or extensive document generation. By refining how attention is computed, GQA achieves a balance between speed and performance.
 
