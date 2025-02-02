@@ -83,3 +83,96 @@ Because **TopP** depends on each token’s probability, how temperature adjusts 
 ### Conclusion
 In summary, **samplers** are what let an LLM produce multiple, diverse responses. By adjusting parameters like temperature, TopK, and TopP, you can shift a model’s style from strictly deterministic (greedy selection) to highly creative (random sampling). These techniques empower LLMs to generate richer, more engaging text for a variety of applications.
 
+# Q2.1: Can you explain the significance of passing logits to softmax in above answer?
+Answer:
+
+# **Understanding the Role of Softmax in Transforming Logits**
+
+The **softmax function** is used to convert raw scores, known as **logits**, into **probabilities** that sum to 1. This is crucial in language models because it allows us to interpret each score as the likelihood of selecting a specific token.
+
+## **Mathematical Formula of Softmax**
+
+For a vector of logits \([z_1, z_2, ..., z_n]\), the softmax function computes the probability for the \(i^{th}\) token as:
+
+```math
+P_i = \frac{e^{z_i}}{\sum_{j=1}^{n} e^{z_j}}
+```
+
+Where:
+- \( z_i \) is the logit for the \( i^{th} \) token.
+- The numerator exponentiates the logit \( z_i \) to ensure positivity.
+- The denominator normalizes the values so that the total sum equals 1, making them valid probabilities.
+
+
+## **Example: Applying Softmax to Logits**
+
+Let’s consider a simple example where a language model outputs the following logits for three tokens:
+
+```python
+Logits = [2.0, 1.0, 0.1]
+```
+
+### **Step 1: Exponentiate the Logits**
+
+We apply the exponential function to each logit:
+
+```math
+e^{2.0} = 7.389, \quad e^{1.0} = 2.718, \quad e^{0.1} = 1.105
+```
+
+### **Step 2: Compute the Sum of Exponentials**
+
+```math
+7.389 + 2.718 + 1.105 = 11.212
+```
+
+### **Step 3: Calculate the Probabilities**
+
+Now, divide each exponentiated value by the total sum:
+
+```math
+P(\text{Token 1}) = \frac{7.389}{11.212} \approx 0.659
+```
+
+```math
+P(\text{Token 2}) = \frac{2.718}{11.212} \approx 0.242
+```
+
+```math
+P(\text{Token 3}) = \frac{1.105}{11.212} \approx 0.099
+```
+
+So, after applying softmax, we get the **probabilities:**
+
+```python
+Probabilities = [0.659, 0.242, 0.099]
+```
+
+## **Key Insights**
+
+1. **Logit Magnitude Affects Probability:**  
+   The higher the logit, the larger its corresponding probability after softmax. In this case, the first logit (2.0) dominates with ~66% probability.
+
+2. **Exponentiation Amplifies Differences:**  
+   Small differences between logits get amplified. For example, although the gap between 2.0 and 1.0 is just 1, it results in a much larger probability gap (0.659 vs. 0.242).
+
+3. **Probabilities Sum to 1:**  
+   This normalization ensures we can interpret the outputs as a valid probability distribution for sampling the next token.
+
+## **Softmax in the Context of Samplers**
+
+- **Greedy Decoding:** Selects the token with the highest probability after softmax (in this case, Token 1).
+- **Random Sampling:** Randomly selects a token based on the probabilities. Even though Token 1 is the most likely, Tokens 2 and 3 still have a chance of being chosen.
+
+
+## **Bonus: Effect of Temperature on Softmax**
+
+The **temperature** parameter modifies the logits before applying softmax:
+
+```math
+P_i = \frac{e^{z_i / T}}{\sum_{j=1}^{n} e^{z_j / T}}
+```
+
+- **Lower Temperature (\(T < 1\))** sharpens the distribution, making high logits even more dominant (reducing randomness).
+- **Higher Temperature (\(T > 1\))** flattens the distribution, increasing the chances for lower-logit tokens to be selected (adding more randomness).
+
