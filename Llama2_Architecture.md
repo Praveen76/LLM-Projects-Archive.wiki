@@ -32,14 +32,60 @@ Where:
 This mechanism ensures that words that are closer together in a sentence exhibit higher similarity, effectively capturing **relative positional relationships**. RoPE’s angular representation makes it especially effective in handling long sequences while maintaining contextual coherence.
 
 
+**Rotary Position Embedding (RoPE)** stands out for its ability to integrate **relative positional information** directly into the self-attention mechanism. Unlike traditional approaches, RoPE introduces several key benefits:
+
+### 🔑 **Key Advantages of RoPE:**
+
+1. **Adaptability to Sequence Lengths:**  
+   Traditional positional embeddings require setting a maximum sequence length, which limits their flexibility. RoPE, however, generates positional encodings dynamically, allowing it to handle sequences of varying lengths without predefined constraints.
+
+2. **Natural Decay of Token Dependencies:**  
+   RoPE models the relationships between tokens more intuitively. As the distance between tokens increases within a sequence, the model gradually reduces their inter-dependency. This **decaying effect** mirrors how humans process language, where the relevance of earlier words diminishes over time.
+
+3. **Improved Self-Attention Mechanism:**  
+   By incorporating **relative positional encoding** directly into the linear self-attention layers, RoPE enhances the model’s ability to capture contextual information. This is a significant improvement over traditional absolute positional embeddings, which lack this level of precision in representing token relationships.
+
+
+### **Key-Value (KV) Caching**
+
+**Key-Value (KV) caching** is an optimization technique designed to speed up inference, especially in **autoregressive models** like GPT and LLaMA. In these models, tokens are generated sequentially(one by one), which often leads to repetitive calculations at each step.
+
+### 🚀 **How KV Caching Works:**
+
+- Instead of recalculating the **Key (K)** and **Value (V)** matrices every time a new token is processed, KV caching stores these matrices from previous steps.
+- This reduces redundant computations, leading to **faster matrix multiplications** and improved overall performance during inference.
+
+![KV-Cache](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/images/KV-Cache.gif)
+
+### ⚠️ **Trade-off:**  
+While KV caching improves computational efficiency, it requires **additional GPU or CPU memory** to store the cached Key and Value states. This memory overhead is the primary trade-off for faster inference.
+
 ### Grouped Query Attention (GQA)
 A key innovation in Llama 2 is Grouped Query Attention (GQA). Traditional attention methods evaluate attention scores between every query and key/token, which can become computationally heavy as sequence length increases. GQA addresses this by grouping queries, thereby cutting down on the number of required calculations while preserving accuracy. This approach significantly lowers memory usage and accelerates processing, making Llama 2 well-suited for tasks dealing with long contexts—such as text summarization or extensive document generation. By refining how attention is computed, GQA achieves a balance between speed and performance.
 
-### Rotary Positional Embeddings (RoPE)
-To understand the order of tokens within a sequence, Llama 2 uses Rotary Positional Embeddings (RoPE). Instead of assigning each token a fixed position, RoPE encodes relative positions through rotational transformations. This design choice grants the model more flexibility in handling sequences of various lengths, enhancing its grasp of context over extended passages. Consequently, Llama 2 maintains coherence in tasks that depend on sustained attention—like long-form storytelling or comprehensive technical writing.
 
 ### Root Mean Square Layer Normalization (RMSNorm)
-Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize training and improve convergence rates. Whereas traditional layer normalization calculates mean and variance—which can be computationally demanding—RMSNorm normalizes inputs using their root mean square values. This optimization helps the model train more efficiently while upholding solid performance across diverse NLP tasks.
+Llama 2 employs Root Mean Square Layer Normalization (RMSNorm) to stabilize training and improve convergence rates. Whereas traditional layer normalization calculates mean and variance—which can be computationally demanding—RMSNorm normalizes inputs using their root mean square values, providing implicit learning rate adaption. This optimization helps the model train more efficiently while upholding solid performance across diverse NLP tasks.
+
+
+### **SwiGLU Activation Function**
+
+**SwiGLU** (Swish-Gated Linear Unit) is an advanced activation function used in LLaMA 2 models to enhance the performance of the **feed-forward network (FFN)** layers within the Transformer architecture.
+
+![SwiGLU](https://github.com/Praveen76/LLM-Projects-Archive/blob/main/images/SwiGLU.png)
+
+
+#### 🌟 **Benefits of SwiGLU:**
+
+1. **Smooth Optimization:**  
+   SwiGLU is smoother compared to traditional functions like ReLU. This smoothness leads to **better optimization** and allows the model to **converge faster** during training.
+
+2. **Capturing Complex Patterns:**  
+   Unlike monotonic functions, SwiGLU is **non-monotonic**, enabling it to model more **complex, non-linear relationships** between inputs and outputs. This property enhances the model’s ability to learn intricate patterns from data
+
+
+### Rotary Positional Embeddings (RoPE) in Llama 2 summary:
+To understand the order of tokens within a sequence, Llama 2 uses Rotary Positional Embeddings (RoPE). Instead of assigning each token a fixed position, RoPE encodes relative positions through rotational transformations. This design choice grants the model more flexibility in handling sequences of various lengths, enhancing its grasp of context over extended passages. Consequently, Llama 2 maintains coherence in tasks that depend on sustained attention—like long-form storytelling or comprehensive technical writing.
 
 # Q1.1 : What is Q, K and V in above explanation?
 Answer: In the context of **self-attention** (used in Transformer models like Llama 2), terms like **query** and **token** are crucial to understanding how attention mechanisms work. Here’s a breakdown of what they mean:
