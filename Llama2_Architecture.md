@@ -523,3 +523,75 @@ P_i = \frac{e^{z_i / T}}{\sum_{j=1}^{n} e^{z_j / T}}
 - **Lower Temperature (\(T < 1\))** sharpens the distribution, making high logits even more dominant (reducing randomness).
 - **Higher Temperature (\(T > 1\))** flattens the distribution, increasing the chances for lower-logit tokens to be selected (adding more randomness).
 
+
+# Question 2.2: Can you tell me how temperature can amplify or even out probabilities with the help of an example?
+Ans:
+
+## Example 1: A Three-Token Candidate Set
+
+**Assume the raw (unscaled) logits for three tokens are:**
+
+- **Token A:** 3.0  
+- **Token B:** 1.0  
+- **Token C:** 0.0  
+
+### **Case 1A: High Temperature (T = 1.5)**
+
+1. **Scale the logits:**  
+   - A: 3.0 ÷ 1.5 = 2.0  
+   - B: 1.0 ÷ 1.5 ≈ 0.67  
+   - C: 0.0 ÷ 1.5 = 0.0  
+
+2. **Apply the exponential (to get unnormalized probabilities):**  
+   - A: exp(2.0) ≈ 7.39  
+   - B: exp(0.67) ≈ 1.95  
+   - C: exp(0.0) = 1.0  
+
+3. **Compute the total sum:**  
+   - Total ≈ 7.39 + 1.95 + 1.0 = 10.34
+
+4. **Calculate softmax probabilities:**  
+   - **P(A)** ≈ 7.39 ÷ 10.34 ≈ **0.715**  
+   - **P(B)** ≈ 1.95 ÷ 10.34 ≈ **0.188**  
+   - **P(C)** ≈ 1.0 ÷ 10.34 ≈ **0.097**
+
+5. **Apply TopP (p = 0.8):**  
+   - Sort tokens by probability: A (0.715), B (0.188), C (0.097).  
+   - **Cumulative sum:**  
+     - After A: 0.715 (still below 0.8)  
+     - Adding B: 0.715 + 0.188 = 0.903 (now above 0.8)  
+   - **Result:** Tokens A and B are retained.  
+     
+   *Interpretation:* At a higher temperature, the probabilities are “flatter,” so even though Token A is the best candidate, Token B still has enough probability to help push the cumulative sum past 0.8. This yields **more varied** choices.
+
+---
+
+### **Case 1B: Low Temperature (T = 0.5)**
+
+1. **Scale the logits:**  
+   - A: 3.0 ÷ 0.5 = 6.0  
+   - B: 1.0 ÷ 0.5 = 2.0  
+   - C: 0.0 ÷ 0.5 = 0.0  
+
+2. **Apply the exponential:**  
+   - A: exp(6.0) ≈ 403.43  
+   - B: exp(2.0) ≈ 7.39  
+   - C: exp(0.0) = 1.0  
+
+3. **Compute the total sum:**  
+   - Total ≈ 403.43 + 7.39 + 1.0 ≈ 411.82
+
+4. **Calculate softmax probabilities:**  
+   - **P(A)** ≈ 403.43 ÷ 411.82 ≈ **0.980**  
+   - **P(B)** ≈ 7.39 ÷ 411.82 ≈ **0.018**  
+   - **P(C)** ≈ 1.0 ÷ 411.82 ≈ **0.002**
+
+5. **Apply TopP (p = 0.8):**  
+   - Sorted order: A (0.980), then B (0.018), then C (0.002).  
+   - **Cumulative sum:**  
+     - Token A alone is already 0.980, which exceeds 0.8.
+   - **Result:** **Only Token A is retained.**
+
+   *Interpretation:* With a lower temperature, the top candidate (A) becomes extremely dominant. It already covers 98% of the probability mass, so additional tokens aren’t needed to reach the TopP threshold. This leads to **less varied** outputs.
+
+
