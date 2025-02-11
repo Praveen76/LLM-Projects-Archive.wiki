@@ -442,7 +442,7 @@ The **softmax function** is used to convert raw scores, known as **logits**, int
 For a vector of logits \([z_1, z_2, ..., z_n]\), the softmax function computes the probability for the \(i^{th}\) token as:
 
 ```math
-P_i = \frac{e^{z_j}}{\sum_{j=1}^{n} e^{z_j}}
+P_i = \frac{e^{z_i}}{\sum_{j=1}^{n} e^{z_j}}
 ```
 
 Where:
