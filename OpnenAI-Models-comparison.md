@@ -1,13 +1,11 @@
 # Q1. Tell me difference among the below models. 
 
-""""
-gpt-4, gpt-4 turbo, gpt-3.5-turbo
 
-gpt-3.5-turbo-instruct, babbage-002, davinci-002
+- gpt-4, gpt-4 turbo, gpt-3.5-turbo
 
-text-davinci-003, text-davinci-002, davinci, curie, babbage, ada
+- gpt-3.5-turbo-instruct, babbage-002, davinci-002
 
-"""
+- text-davinci-003, text-davinci-002, davinci, curie, babbage, ada
 
 Ans: Here are the differences between the models mentioned above:
 
